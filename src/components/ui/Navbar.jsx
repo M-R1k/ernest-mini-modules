@@ -1,9 +1,26 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PropTypes from 'prop-types';
 
 const Navbar = ({ logo, brandName, links, className = '' }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('theme') || 'system';
+    } catch (_) {
+      return 'system';
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('theme', theme);
+      const media = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+      const prefersDark = media ? media.matches : false;
+      const isDark = theme === 'dark' || (theme === 'system' && prefersDark);
+      document.documentElement.classList.toggle('dark', isDark);
+    } catch (_) {}
+  }, [theme]);
 
   return (
     <nav className={`bg-background shadow-sm ${className}`}>
@@ -36,6 +53,16 @@ const Navbar = ({ logo, brandName, links, className = '' }) => {
                 {link.label}
               </Link>
             ))}
+            <select
+              value={theme}
+              onChange={(e) => setTheme(e.target.value)}
+              className="px-3 py-2 rounded-md text-sm font-medium bg-accent text-foreground/80 hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+              aria-label="Theme"
+            >
+              <option value="system">System</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
           </div>
 
           <div className="-mr-2 flex items-center md:hidden">
@@ -96,6 +123,20 @@ const Navbar = ({ logo, brandName, links, className = '' }) => {
                 {link.label}
               </Link>
             ))}
+            <div className="px-3 py-2">
+              <label htmlFor="theme-select" className="sr-only">Theme</label>
+              <select
+                id="theme-select"
+                value={theme}
+                onChange={(e) => setTheme(e.target.value)}
+                className="w-full px-3 py-2 rounded-md text-sm font-medium bg-accent text-foreground/80 hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                aria-label="Theme"
+              >
+                <option value="system">System</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </div>
           </div>
         </div>
       )}
