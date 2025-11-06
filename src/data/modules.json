@@ -1,0 +1,555 @@
+{
+  "modules": [
+    {
+      "id": "harcelement",
+      "icon": "👥",
+      "title": "Cyberharcèlement",
+      "description": "Reconnaître et agir face au harcèlement en ligne",
+      "duration": "5 min",
+      "level": "Débutant",
+      "steps": [
+        {
+          "id": "h1",
+          "type": "question",
+          "message": "Tu as déjà vu un commentaire méchant sous une photo ou une vidéo ?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Oui, souvent…",
+              "correct": true,
+              "feedback": "Malheureusement, c'est fréquent sur les réseaux. Le cyberharcèlement, c'est une attaque répétée et publique pour nuire à quelqu'un."
+            },
+            {
+              "id": "b",
+              "label": "Non, jamais !",
+              "correct": false,
+              "feedback": "Tant mieux ! Mais ça arrive à beaucoup de gens. Le cyberharcèlement, c'est une attaque répétée et publique pour nuire à quelqu'un."
+            }
+          ],
+          "tip": "Le cyberharcèlement, c'est une attaque répétée et publique pour nuire à quelqu'un.",
+          "next": "h2"
+        },
+        {
+          "id": "h2",
+          "type": "question",
+          "message": "Imaginons : un ami reçoit des messages humiliants chaque jour. Que doit-il faire en premier ?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Répondre et se défendre",
+              "correct": false,
+              "feedback": "Non, ça risque d'envenimer la situation. Il faut bloquer, garder les preuves et signaler."
+            },
+            {
+              "id": "b",
+              "label": "Bloquer, garder les preuves et signaler",
+              "correct": true,
+              "feedback": "Exact ! Ne jamais répondre, mais signaler et garder les captures. Les plateformes ont des outils de signalement et peuvent supprimer les contenus ou comptes concernés."
+            }
+          ],
+          "tip": "Les plateformes ont des outils de signalement et peuvent supprimer les contenus ou comptes concernés.",
+          "next": "h3"
+        },
+        {
+          "id": "h3",
+          "type": "question",
+          "message": "Qui peut-on prévenir en cas de harcèlement grave ?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Un adulte ou la police",
+              "correct": true,
+              "feedback": "Oui ! Il ne faut pas rester seul. Tu peux aussi contacter le 3018 (gratuit) ou une association comme e-Enfance ou Net Écoute."
+            },
+            {
+              "id": "b",
+              "label": "Personne, il vaut mieux ignorer",
+              "correct": false,
+              "feedback": "Surtout pas : parler à quelqu'un est la première protection. Tu peux contacter le 3018 (gratuit) ou une association comme e-Enfance."
+            }
+          ],
+          "tip": "Tu peux aussi contacter une association comme e-Enfance ou Net Écoute.",
+          "next": "h4"
+        },
+        {
+          "id": "h4",
+          "type": "question",
+          "message": "Et si tu es témoin d'un cyberharcèlement, que fais-tu ?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Je fais une capture et je soutiens la victime",
+              "correct": true,
+              "feedback": "Bravo ! Le soutien et les preuves sont essentiels. Un simple message de soutien peut faire une grande différence."
+            },
+            {
+              "id": "b",
+              "label": "Je ne fais rien, ça ne me concerne pas",
+              "correct": false,
+              "feedback": "En ligne, le silence renforce les agresseurs. Un simple message de soutien peut faire une grande différence."
+            }
+          ],
+          "tip": "Un simple message de soutien peut faire une grande différence.",
+          "next": null
+        }
+      ],
+      "summary": {
+        "keypoints": [
+          "Ne jamais répondre",
+          "Garder les preuves",
+          "Parler à un adulte ou un pro"
+        ],
+        "actions": [
+          "Enregistrer le 3018",
+          "Bloquer les comptes malveillants",
+          "Aider une personne victime"
+        ]
+      }
+    },
+    {
+      "id": "phishing_cible",
+      "icon": "😎",
+      "title": "Phishing ciblé",
+      "description": "Reconnaître les attaques personnalisées",
+      "duration": "5 min",
+      "level": "Intermédiaire",
+      "steps": [
+        {
+          "id": "p1",
+          "type": "question",
+          "message": "Tu reçois un mail de ton 'banquier' qui t'appelle par ton prénom et parle d'une transaction suspecte. Tu fais quoi ?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Je clique pour vérifier",
+              "correct": false,
+              "feedback": "Mauvais réflexe ! C'est souvent un piège. Le phishing ciblé (spear-phishing) utilise de vraies infos sur toi pour paraître crédible."
+            },
+            {
+              "id": "b",
+              "label": "Je vérifie via mon appli bancaire officielle",
+              "correct": true,
+              "feedback": "Bonne réponse 👏 Toujours passer par l'appli ou le site officiel. Le phishing ciblé utilise de vraies infos sur toi pour paraître crédible."
+            }
+          ],
+          "tip": "Le phishing ciblé (spear-phishing) utilise de vraies infos sur toi pour paraître crédible.",
+          "next": "p2"
+        },
+        {
+          "id": "p2",
+          "type": "question",
+          "message": "Le mail contient ton vrai nom et une signature réaliste. Que penses-tu ?",
+          "options": [
+            {
+              "id": "a",
+              "label": "C'est forcément vrai",
+              "correct": false,
+              "feedback": "Attention : les pirates savent copier les signatures et logos. Un message trop urgent ou trop flatteur = souvent suspect."
+            },
+            {
+              "id": "b",
+              "label": "Ça peut être faux même si ça a l'air vrai",
+              "correct": true,
+              "feedback": "Exactement ! Le style pro ne garantit rien. Un message trop urgent ou trop flatteur = souvent suspect."
+            }
+          ],
+          "tip": "Un message trop urgent ou trop flatteur = souvent suspect.",
+          "next": "p3"
+        },
+        {
+          "id": "p3",
+          "type": "question",
+          "message": "Que peut contenir une pièce jointe piégée ?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Un virus ou un logiciel espion",
+              "correct": true,
+              "feedback": "Oui ! Un simple PDF ou Excel peut cacher un script malveillant. N'ouvre jamais une pièce jointe d'un inconnu ou d'un mail inattendu."
+            },
+            {
+              "id": "b",
+              "label": "Juste une image",
+              "correct": false,
+              "feedback": "Pas toujours, certaines images peuvent contenir du code aussi ! N'ouvre jamais une pièce jointe d'un inconnu ou d'un mail inattendu."
+            }
+          ],
+          "tip": "N'ouvre jamais une pièce jointe d'un inconnu ou d'un mail inattendu.",
+          "next": "p4"
+        },
+        {
+          "id": "p4",
+          "type": "question",
+          "message": "Dernière étape : ton collègue reçoit le même mail. Tu fais quoi ?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Je le préviens",
+              "correct": true,
+              "feedback": "Parfait ! Prévenir les autres peut éviter une attaque à grande échelle. Signale les mails suspects à ton service IT ou via le bouton 'Signaler un phishing'."
+            },
+            {
+              "id": "b",
+              "label": "Je supprime juste le mail",
+              "correct": false,
+              "feedback": "Tu protèges ton poste, mais pas les autres. Signale les mails suspects à ton service IT ou via le bouton 'Signaler un phishing'."
+            }
+          ],
+          "tip": "Signale les mails suspects à ton service IT ou via le bouton 'Signaler un phishing'.",
+          "next": null
+        }
+      ],
+      "summary": {
+        "keypoints": [
+          "Les pirates imitent les vrais mails",
+          "Ne jamais cliquer sans vérifier",
+          "Parler si tu as un doute"
+        ],
+        "actions": [
+          "Vérifier les liens avant de cliquer",
+          "Prévenir un collègue ou ton support",
+          "Supprimer les mails suspects"
+        ]
+      }
+    },
+    {
+      "id": "fuite_donnees",
+      "icon": "💧",
+      "title": "Fuite de données",
+      "description": "Comprendre et réagir aux fuites de données",
+      "duration": "4 min",
+      "level": "Débutant",
+      "steps": [
+        {
+          "id": "f1",
+          "type": "question",
+          "message": "Tu reçois un mail : 'Votre compte a été exposé dans une fuite de données'. Première réaction ?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Je change mon mot de passe",
+              "correct": true,
+              "feedback": "Très bon réflexe ! C'est la première chose à faire. Tu peux vérifier toi-même sur 'Have I Been Pwned' si ton e-mail est concerné."
+            },
+            {
+              "id": "b",
+              "label": "Je ferme le mail, sûrement du spam",
+              "correct": false,
+              "feedback": "Dommage, c'était peut-être une vraie alerte. Tu peux vérifier toi-même sur 'Have I Been Pwned' si ton e-mail est concerné."
+            }
+          ],
+          "tip": "Tu peux vérifier toi-même sur 'Have I Been Pwned' si ton e-mail est concerné.",
+          "next": "f2"
+        },
+        {
+          "id": "f2",
+          "type": "question",
+          "message": "Quels types de données fuitent souvent ?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Mots de passe et adresses e-mail",
+              "correct": true,
+              "feedback": "Oui, ce sont les plus visées. Les mots de passe réutilisés sont une porte ouverte aux hackers."
+            },
+            {
+              "id": "b",
+              "label": "Des vidéos de chats",
+              "correct": false,
+              "feedback": "Pas encore 😸 mais qui sait ? En vrai, ce sont surtout les mots de passe et e-mails. Les mots de passe réutilisés sont une porte ouverte aux hackers."
+            }
+          ],
+          "tip": "Les mots de passe réutilisés sont une porte ouverte aux hackers.",
+          "next": "f3"
+        },
+        {
+          "id": "f3",
+          "type": "question",
+          "message": "Ton mot de passe fuité est aussi utilisé ailleurs. Que faire ?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Le changer partout où il est réutilisé",
+              "correct": true,
+              "feedback": "Parfait, il faut casser la chaîne du risque ! Chaque site = un mot de passe unique ou un gestionnaire."
+            },
+            {
+              "id": "b",
+              "label": "Le garder, c'est sûrement pas grave",
+              "correct": false,
+              "feedback": "Erreur : c'est comme laisser la même clé sur plusieurs portes. Chaque site = un mot de passe unique ou un gestionnaire."
+            }
+          ],
+          "tip": "Chaque site = un mot de passe unique ou un gestionnaire.",
+          "next": "f4"
+        },
+        {
+          "id": "f4",
+          "type": "question",
+          "message": "Pour éviter de te faire piéger après une fuite, tu peux :",
+          "options": [
+            {
+              "id": "a",
+              "label": "Activer la double authentification (2FA)",
+              "correct": true,
+              "feedback": "Exactement ! Même avec un mot de passe volé, tu restes protégé. Le 2FA est ta meilleure armure numérique 🛡️."
+            },
+            {
+              "id": "b",
+              "label": "Changer de fournisseur Internet",
+              "correct": false,
+              "feedback": "Pas utile, la fuite vient du site concerné. Par contre, le 2FA est ta meilleure armure numérique 🛡️."
+            }
+          ],
+          "tip": "Le 2FA est ta meilleure armure numérique 🛡️.",
+          "next": null
+        }
+      ],
+      "summary": {
+        "keypoints": [
+          "Changer les mots de passe exposés",
+          "Vérifier si tes comptes sont compromis",
+          "Activer le 2FA"
+        ],
+        "actions": [
+          "Aller sur haveibeenpwned.com",
+          "Changer tes mots de passe critiques",
+          "Activer la double authentification"
+        ]
+      }
+    },
+    {
+      "id": "mdp",
+      "icon": "🔐",
+      "title": "Mots de passe robustes",
+      "description": "Créer et gérer des mots de passe solides",
+      "duration": "4 min",
+      "level": "Débutant",
+      "steps": [
+        {
+          "id": "m1",
+          "type": "question",
+          "message": "Tu utilises le même mot de passe pour plusieurs comptes ?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Oui, c'est plus simple",
+              "correct": false,
+              "feedback": "Simple… mais risqué. Si un compte fuit, tous sont exposés. Chaque service mérite sa clé unique."
+            },
+            {
+              "id": "b",
+              "label": "Jamais !",
+              "correct": true,
+              "feedback": "Bravo 💪 Tu limites les dégâts en cas de fuite. Chaque service mérite sa clé unique."
+            }
+          ],
+          "tip": "Chaque service mérite sa clé unique.",
+          "next": "m2"
+        },
+        {
+          "id": "m2",
+          "type": "question",
+          "message": "Quel est le mot de passe le plus sûr ?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Taxi!neige/3 cafés",
+              "correct": true,
+              "feedback": "Oui ! Les phrases de passe sont longues et faciles à retenir. Combine longueur + mots aléatoires + symboles : imbattable."
+            },
+            {
+              "id": "b",
+              "label": "P@ssw0rd2024",
+              "correct": false,
+              "feedback": "Trop prévisible, même avec des symboles. Combine longueur + mots aléatoires + symboles : imbattable."
+            }
+          ],
+          "tip": "Combine longueur + mots aléatoires + symboles : imbattable.",
+          "next": "m3"
+        },
+        {
+          "id": "m3",
+          "type": "question",
+          "message": "Quel outil peut t'aider à ne rien oublier ?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Un gestionnaire de mots de passe",
+              "correct": true,
+              "feedback": "Exact ! Il crée et stocke tout en sécurité. Les gestionnaires comme Bitwarden, Dashlane ou 1Password sont fiables."
+            },
+            {
+              "id": "b",
+              "label": "Un post-it sous le clavier",
+              "correct": false,
+              "feedback": "😅 Non, pas vraiment la meilleure cachette ! Les gestionnaires comme Bitwarden, Dashlane ou 1Password sont bien plus sûrs."
+            }
+          ],
+          "tip": "Les gestionnaires comme Bitwarden, Dashlane ou 1Password sont fiables.",
+          "next": "m4"
+        },
+        {
+          "id": "m4",
+          "type": "question",
+          "message": "Et pour renforcer encore ta sécurité ?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Activer la double authentification (2FA)",
+              "correct": true,
+              "feedback": "Excellent ! C'est un vrai bouclier. Le 2FA ajoute une étape de vérification avant l'accès à ton compte."
+            },
+            {
+              "id": "b",
+              "label": "Changer de clavier",
+              "correct": false,
+              "feedback": "Non 😄 le danger vient d'Internet, pas de ton clavier. Le 2FA ajoute une étape de vérification avant l'accès à ton compte."
+            }
+          ],
+          "tip": "Le 2FA ajoute une étape de vérification avant l'accès à ton compte.",
+          "next": null
+        }
+      ],
+      "summary": {
+        "keypoints": [
+          "Une phrase de passe vaut 100 mots",
+          "Un mot de passe par compte",
+          "Activer le 2FA"
+        ],
+        "actions": [
+          "Créer ta première phrase de passe",
+          "Installer un gestionnaire",
+          "Activer la double authentification"
+        ]
+      }
+    },
+    {
+      "id": "faux_banque",
+      "icon": "🤑",
+      "title": "Mon faux conseiller bancaire",
+      "description": "Détecter les arnaques bancaires par téléphone et SMS",
+      "duration": "5 min",
+      "level": "Intermédiaire",
+      "steps": [
+        {
+          "id": "b1",
+          "type": "question",
+          "message": "Tu reçois un SMS : « Alerte fraude — confirmez immédiatement votre identité ici : [lien] ». Que fais-tu ?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Je clique pour confirmer, on ne rigole pas avec la banque",
+              "correct": false,
+              "feedback": "Non ! Les liens dans les SMS peuvent être piégés. Les banques n'envoient pas de SMS te demandant de donner des codes ou mots de passe."
+            },
+            {
+              "id": "b",
+              "label": "J'ouvre mon appli bancaire officielle ou j'appelle le numéro sur mon relevé",
+              "correct": true,
+              "feedback": "Parfait ✅ Toujours vérifier via l'appli ou un numéro officiel. Les banques n'envoient pas de SMS te demandant de donner des codes."
+            }
+          ],
+          "tip": "Les banques n'envoient pas de SMS te demandant de donner des codes ou mots de passe.",
+          "next": "b2"
+        },
+        {
+          "id": "b2",
+          "type": "question",
+          "message": "Un appel : « Bonjour, je suis votre conseiller, code de sécurité : 123456 — donnez-le moi pour vérifier ». Tu le donnes ?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Oui, si c'est la banque, c'est pour me protéger",
+              "correct": false,
+              "feedback": "Ne jamais communiquer un code reçu par SMS à quelqu'un, même s'il se présente comme banquier. Les escrocs utilisent le spoofing pour afficher un numéro qui semble officiel."
+            },
+            {
+              "id": "b",
+              "label": "Non, je raccroche et je rappelle le numéro officiel de ma banque",
+              "correct": true,
+              "feedback": "Bonne réponse — les codes sont personnels et ne doivent jamais être transmis. Les escrocs utilisent le spoofing pour afficher un numéro qui semble officiel."
+            }
+          ],
+          "tip": "Les escrocs utilisent le spoofing pour afficher un numéro qui semble officiel.",
+          "next": "b3"
+        },
+        {
+          "id": "b3",
+          "type": "question",
+          "message": "Tu as un message sur WhatsApp d'un contact « banque » qui t'envoie un PDF à ouvrir pour valider une opération. Quelle précaution prendre ?",
+          "options": [
+            {
+              "id": "a",
+              "label": "J'ouvre le PDF pour voir de quoi il s'agit",
+              "correct": false,
+              "feedback": "Ouvrir des fichiers inconnus peut installer des malwares ou des pièges. Les banques n'utilisent pas tes réseaux sociaux perso pour valider des opérations."
+            },
+            {
+              "id": "b",
+              "label": "Je contacte le service client via l'appli ou le numéro officiel avant d'ouvrir",
+              "correct": true,
+              "feedback": "Exact — vérifie toujours hors canal quand un document paraît étrange. Les banques n'utilisent pas tes réseaux sociaux perso pour valider des opérations."
+            }
+          ],
+          "tip": "Les banques n'utilisent pas tes réseaux sociaux perso pour valider des opérations.",
+          "next": "b4"
+        },
+        {
+          "id": "b4",
+          "type": "question",
+          "message": "Ton 'conseiller' insiste et te demande d'effectuer un virement vers un 'compte sécurisé' en urgence. Tu :",
+          "options": [
+            {
+              "id": "a",
+              "label": "Fais le virement — ils semblent pressés et professionnels",
+              "correct": false,
+              "feedback": "Erreur : l'urgence est une tactique d'arnaque courante. Demander un virement vers un compte inconnu sous pression = fort signal d'arnaque."
+            },
+            {
+              "id": "b",
+              "label": "Je refuse et contacte la banque via l'appli pour confirmer",
+              "correct": true,
+              "feedback": "Parfait. Confirmer via l'appli protège tes fonds. Demander un virement vers un compte inconnu sous pression = fort signal d'arnaque."
+            }
+          ],
+          "tip": "Demander un virement vers un compte inconnu sous pression = fort signal d'arnaque.",
+          "next": "b5"
+        },
+        {
+          "id": "b5",
+          "type": "question",
+          "message": "Dernier réflexe : tu veux garder ton compte sûr. Lequel de ces bons gestes fais-tu ?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Je note le vrai numéro de la banque et active les notifications de paiement",
+              "correct": true,
+              "feedback": "Très bien — les notifications t'alertent en temps réel. Active les alertes bancaires et vérifie régulièrement les mouvements."
+            },
+            {
+              "id": "b",
+              "label": "Je donne toujours mon numéro à tout le monde pour être joignable",
+              "correct": false,
+              "feedback": "Partager ton numéro sans précaution augmente le risque de tentative d'arnaque. Active les alertes bancaires et vérifie régulièrement les mouvements."
+            }
+          ],
+          "tip": "Active les alertes bancaires et vérifie régulièrement les mouvements.",
+          "next": null
+        }
+      ],
+      "summary": {
+        "keypoints": [
+          "Ne jamais cliquer sur un lien d'un SMS inattendu",
+          "Ne jamais communiquer un code reçu par SMS",
+          "Vérifier hors canal (appli/site officiel) avant d'agir"
+        ],
+        "actions": [
+          "Enregistrer le numéro officiel de ta banque",
+          "Activer les notifications de transactions",
+          "Rappeler la banque depuis leur site officiel si un message te paraît suspect"
+        ]
+      }
+    }
+  ]
+}

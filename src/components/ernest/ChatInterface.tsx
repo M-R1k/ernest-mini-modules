@@ -1,0 +1,215 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Module, Step, ConversationMessage, Progress } from '@/types/ernest';
+import { ChatBubble } from './ChatBubble';
+import { ChoiceButtons } from './ChoiceButtons';
+import { Button } from '../ui';
+import { ArrowLeft, Lightbulb } from 'lucide-react';
+
+interface ChatInterfaceProps {
+  module: Module;
+  currentStep: Step;
+  conversationHistory: ConversationMessage[];
+  selectedOption: string | null;
+  showFeedback: boolean;
+  showTip: boolean;
+  progress: Progress;
+  onSelectOption: (optionId: string) => void;
+  onNext: () => void;
+  onToggleTip: () => void;
+  onBackToMenu: () => void;
+}
+
+export const ChatInterface = ({
+  module,
+  currentStep,
+  conversationHistory,
+  selectedOption,
+  showFeedback,
+  showTip,
+  progress,
+  onSelectOption,
+  onNext,
+  onToggleTip,
+  onBackToMenu,
+}: ChatInterfaceProps) => {
+  const chatEndRef = useRef<HTMLDivElement>(null);
+  const [showChoices, setShowChoices] = useState(false);
+  const [displayedMessages, setDisplayedMessages] = useState<string[]>([]);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(false);
+
+  const latestUserMessage = useMemo(() => {
+    return [...conversationHistory]
+      .reverse()
+      .find((m) => m.sender === 'user' && m.stepId === currentStep.id);
+  }, [conversationHistory, currentStep.id]);
+
+  const isNarrativeStep = currentStep.type === 'narrative' || currentStep.type === 'image';
+  const selectedOptionData = currentStep.options?.find(
+    (opt) => opt.id === selectedOption
+  );
+
+  useEffect(() => {
+    // Scroll to bottom when new messages arrive, avoid fighting with CSS animations
+    const el = chatEndRef.current;
+    if (!el) return;
+    // Schedule after layout/paint for smoother result
+    requestAnimationFrame(() => {
+      // Use instant scroll to avoid double easing with message animations
+      el.scrollIntoView({ behavior: 'auto', block: 'end' });
+    });
+  }, [conversationHistory, showFeedback, displayedMessages]);
+
+  useEffect(() => {
+    // Auto-advance after showing feedback
+    if (showFeedback) {
+      const timer = setTimeout(() => {
+        onNext();
+      }, 1200); // even faster transition to next question
+      return () => clearTimeout(timer);
+    }
+  }, [showFeedback, onNext]);
+
+  useEffect(() => {
+    // Auto-display narrative messages sequentially with cancellable flow
+    let aborted = false;
+    const run = async () => {
+      if (isNarrativeStep && currentStep.messages && currentStep.messages.length > 0) {
+        setIsAutoPlaying(true);
+        setDisplayedMessages([]);
+        for (let index = 0; index < currentStep.messages.length; index++) {
+          if (aborted) return;
+          await new Promise((r) => setTimeout(r, index === 0 ? 0 : 1200));
+          if (aborted) return;
+          setDisplayedMessages(prev => [...prev, currentStep.messages![index]]);
+        }
+        setIsAutoPlaying(false);
+        if (currentStep.next) {
+          // Allow message appear animation to finish before advancing
+          setTimeout(() => { if (!aborted) onNext(); }, 400);
+        }
+      } else {
+        setDisplayedMessages([]);
+        setIsAutoPlaying(false);
+      }
+    };
+    run();
+    return () => { aborted = true; };
+  }, [currentStep.id]);
+
+  useEffect(() => {
+    // Delay showing choices for better UX
+    if (!isNarrativeStep) {
+      const timer = setTimeout(() => setShowChoices(true), 300);
+      return () => clearTimeout(timer);
+    }
+  }, [currentStep.id, isNarrativeStep]);
+
+  // Removed temporary colored answer card; feedback now appears as a normal chat message
+
+  return (
+    <div className="flex flex-col h-screen bg-background">
+      {/* Merged Header with progress and back button */}
+      <div className="sticky top-0 z-10 bg-background/80 backdrop-blur-sm border-b border-border">
+        <div className="max-w-3xl mx-auto px-4">
+          <div className="flex items-center gap-3 py-3">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={onBackToMenu}
+              className="shrink-0 h-9 w-9 rounded-full bg-white border border-border/60 shadow-sm hover:bg-primary/5 hover:border-primary/30 ml-2 transition-all flex items-center justify-center p-0"
+              aria-label="Retour au menu"
+            >
+              <ArrowLeft className="h-5 w-5 text-foreground/80 -ml-px" />
+            </Button>
+            <div className="flex-1 min-w-0">
+              <h2 className="text-sm font-semibold text-foreground/90">{module.title}</h2>
+              <div className="w-full bg-muted rounded-full h-1.5 mt-1.5 overflow-hidden">
+                <div
+                  className="bg-primary h-full transition-all duration-500 ease-out"
+                  style={{ width: `${(progress.answeredSteps.length / module.steps.length) * 100}%` }}
+                  role="progressbar"
+                  aria-valuenow={(progress.answeredSteps.length / module.steps.length) * 100}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-label={`Progression: ${progress.answeredSteps.length} étapes sur ${module.steps.length} complétées`}
+                />
+              </div>
+            </div>
+            <div className="text-sm font-medium text-muted-foreground">
+              {progress.answeredSteps.length}/{module.steps.length}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Chat Messages */}
+      <div className="flex-1 overflow-y-auto no-scrollbar p-4 space-y-4 select-none max-w-3xl w-full mx-auto">
+        {/* Chat messages (including feedback as normal messages) */}
+        {conversationHistory.map((message) => (
+          <ChatBubble key={message.id} message={message} />
+        ))}
+
+        {/* Auto-displaying narrative messages */}
+        {isNarrativeStep && displayedMessages.map((text, idx) => (
+          <ChatBubble 
+            key={`narrative-${currentStep.id}-${idx}`} 
+            message={{ 
+              id: `narrative-${currentStep.id}-${idx}`, 
+              sender: 'ernest', 
+              text,
+              image: idx === 0 ? currentStep.image : undefined
+            }} 
+          />
+        ))}
+
+        {/* Removed colored answer card UI */}
+
+        {/* Removed dedicated feedback panel; feedback is now part of conversationHistory */}
+
+        {/* Tip */}
+        {showTip && (
+          <div className="p-4 rounded-[1.125rem] border bg-warning-light border-warning/30 animate-fade-in">
+            <div className="flex items-start gap-2">
+              <Lightbulb className="w-5 h-5 text-warning flex-shrink-0 mt-0.5" />
+              <div>
+                <p className="font-medium text-foreground mb-1">💡 Indice</p>
+                <p className="text-foreground/90 text-[0.9375rem]">{currentStep.tip}</p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <div ref={chatEndRef} />
+      </div>
+
+      {/* Action Area */}
+      <div className="border-t border-border bg-card/50 backdrop-blur-sm">
+        <div className="max-w-3xl mx-auto px-4 py-4">
+          {!isNarrativeStep && !showFeedback && showChoices && (
+            <>
+              <ChoiceButtons
+                options={currentStep.options || []}
+                selectedOption={selectedOption}
+                showFeedback={showFeedback}
+                onSelect={onSelectOption}
+              />
+              {currentStep.tip && !showTip && (
+                <div className="flex justify-center w-full mt-3">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={onToggleTip}
+                    className="max-w-xs w-full rounded-full border-warning/40 hover:bg-warning/10 hover:border-warning/60 shadow-sm transition-all focus:ring-2 focus:ring-warning/60 focus:ring-offset-0 text-warning flex items-center justify-center gap-2"
+                  >
+                    <Lightbulb className="w-4 h-4 text-warning" />
+                    <span>Voir l'indice</span>
+                  </Button>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
