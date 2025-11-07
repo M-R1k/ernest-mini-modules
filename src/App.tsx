@@ -13,7 +13,9 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <BrowserRouter>
-        <Navbar brandName="Ernest" links={[{ to: "/", label: "Accueil" }]} />
+        <Navbar 
+          logo="/logo-ernest-DUuBZcWT.png"
+        />
         <Routes>
           <Route path="/" element={<Index />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

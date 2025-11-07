@@ -6,7 +6,6 @@ import { WelcomeScreen } from './WelcomeScreen';
 import { ModuleMenu } from './ModuleMenu';
 import { ChatInterface } from './ChatInterface';
 import { ModuleSummary } from './ModuleSummary';
-import { AccessibilityControls } from './AccessibilityControls';
 
 export const ErnestCyberChat = ({
   modules: customModules,
@@ -282,7 +281,7 @@ export const ErnestCyberChat = ({
         />
       )}
 
-      <AccessibilityControls />
+      {/** AccessibilityControls removed; text size control moved to Navbar */}
     </div>
   );
 };

@@ -16,12 +16,25 @@ export const ChatBubble = ({ message }: ChatBubbleProps) => {
   useEffect(() => {
     const node = wrapperRef.current;
     if (!node) return;
-    // Trigger mount animation by toggling class once after mount/update
-    node.classList.add('message-appear-active');
+
+    node.classList.remove('message-appear-active');
+    const frame = requestAnimationFrame(() => {
+      node.classList.add('message-appear-active');
+    });
+
     return () => {
+      cancelAnimationFrame(frame);
       node.classList.remove('message-appear-active');
     };
-  }, [message.id]);
+  }, [message.id, message.typing, message.text]);
+
+  const bubbleBaseClass = isErnest
+    ? 'chat-bubble-ernest'
+    : isCorrect
+      ? 'chat-bubble-user-correct'
+      : isIncorrect
+        ? 'chat-bubble-user-incorrect'
+        : 'chat-bubble-user';
 
   return (
     <div
@@ -37,15 +50,7 @@ export const ChatBubble = ({ message }: ChatBubbleProps) => {
       )}
       
       <div
-        className={`${
-          isErnest
-            ? 'chat-bubble-ernest'
-            : isCorrect
-              ? 'chat-bubble-user-correct'
-              : isIncorrect
-                ? 'chat-bubble-user-incorrect'
-                : 'chat-bubble-user'
-        }`}
+        className={`${bubbleBaseClass} ${message.typing && isErnest ? 'chat-bubble-typing' : ''}`}
       >
         {message.typing ? (
           <div className="typing-dots" aria-label="En train d'écrire">

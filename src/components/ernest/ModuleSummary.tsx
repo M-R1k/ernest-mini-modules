@@ -15,18 +15,18 @@ export const ModuleSummary = ({
 }: ModuleSummaryProps) => {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
-      <div className="w-full max-w-2xl space-y-6 animate-scale-in">
+      <div className="w-full max-w-2xl space-y-5 animate-scale-in">
         {/* Success Banner */}
-        <div className="bg-success/10 border border-success/20 rounded-2xl px-6 py-5 shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-start gap-4">
-            <div className="flex items-center justify-center w-20 h-20 rounded-2xl bg-white/70 border border-success/20 shadow-sm">
-              <CheckCircle2 className="w-12 h-12 text-success" />
+        <div className="bg-success/10 border border-success/20 rounded-2xl px-5 py-4 shadow-sm">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <div className="flex items-center justify-center w-16 h-16 sm:w-18 sm:h-18 rounded-2xl bg-white/80 border border-success/20 shadow-sm">
+              <CheckCircle2 className="w-10 h-10 text-success" />
             </div>
-            <div className="text-center sm:text-left">
-              <h1 className="text-3xl font-bold text-foreground mb-1">
+            <div className="flex-1 text-left">
+              <h1 className="text-2xl sm:text-[28px] font-semibold text-foreground mb-1">
                 Mission réussie ! ✅
               </h1>
-              <p className="text-lg text-muted-foreground">
+              <p className="text-base sm:text-lg text-muted-foreground">
                 Vous avez terminé le module "{module.title}"
               </p>
             </div>

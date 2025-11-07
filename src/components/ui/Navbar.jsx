@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import PropTypes from 'prop-types';
+import Button from './Button';
+import { Type } from 'lucide-react';
 
-const Navbar = ({ logo, brandName, links, className = '' }) => {
-  const [isOpen, setIsOpen] = useState(false);
+const Navbar = ({ logo, brandName, className = '' }) => {
   const [theme, setTheme] = useState(() => {
     try {
       return localStorage.getItem('theme') || 'system';
@@ -11,6 +11,44 @@ const Navbar = ({ logo, brandName, links, className = '' }) => {
       return 'system';
     }
   });
+
+  // Initialiser la taille du texte depuis le localStorage ou utiliser 'normal' par défaut
+  const [textSize, setTextSize] = useState(() => {
+    try {
+      return localStorage.getItem('textSize') || 'normal';
+    } catch (_) {
+      return 'normal';
+    }
+  });
+
+  // Appliquer la taille du texte au chargement
+  useEffect(() => {
+    document.body.classList.remove('text-mode-normal', 'text-mode-large', 'text-mode-xl');
+    document.body.classList.add(`text-mode-${textSize}`);
+  }, []);
+
+  const handleTextSizeChange = () => {
+    const sizes = ['normal', 'large', 'xl'];
+    const currentIndex = sizes.indexOf(textSize);
+    const nextSize = sizes[(currentIndex + 1) % sizes.length];
+    
+    // Mettre à jour le state
+    setTextSize(nextSize);
+    
+    // Mettre à jour le localStorage
+    try {
+      localStorage.setItem('textSize', nextSize);
+    } catch (_) {}
+    
+    // Mettre à jour les classes
+    document.body.classList.remove('text-mode-normal', 'text-mode-large', 'text-mode-xl');
+    document.body.classList.add(`text-mode-${nextSize}`);
+    
+    // Forcer le recalcul du style pour s'assurer que les changements sont appliqués
+    document.body.style.display = 'none';
+    document.body.offsetHeight; // Force un reflow
+    document.body.style.display = '';
+  };
 
   useEffect(() => {
     try {
@@ -29,30 +67,12 @@ const Navbar = ({ logo, brandName, links, className = '' }) => {
           <div className="flex items-center">
             {logo && (
               <div className="flex-shrink-0 flex items-center">
-                <img className="h-8 w-auto" src={logo} alt={brandName} />
-              </div>
-            )}
-            {brandName && (
-              <div className="hidden md:block">
-                <div className="ml-4 flex items-center">
-                  <span className="text-xl font-semibold text-foreground">
-                    {brandName}
-                  </span>
-                </div>
+                <img className="h-8 w-auto" src={logo} alt={brandName || 'Logo'} />
               </div>
             )}
           </div>
 
-          <div className="hidden md:ml-6 md:flex md:items-center md:space-x-4">
-            {links.map((link, index) => (
-              <Link
-                key={index}
-                to={link.to}
-                className="px-3 py-2 rounded-md text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-accent"
-              >
-                {link.label}
-              </Link>
-            ))}
+          <div className="flex items-center space-x-3">
             <select
               value={theme}
               onChange={(e) => setTheme(e.target.value)}
@@ -63,83 +83,19 @@ const Navbar = ({ logo, brandName, links, className = '' }) => {
               <option value="light">Light</option>
               <option value="dark">Dark</option>
             </select>
-          </div>
-
-          <div className="-mr-2 flex items-center md:hidden">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-md text-foreground/60 hover:text-foreground hover:bg-accent focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary"
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleTextSizeChange}
+              className="rounded-full shadow-lg bg-card hover:bg-accent"
+              aria-label={`Taille de texte: ${textSize}`}
+              title="Changer la taille du texte"
             >
-              <span className="sr-only">Open main menu</span>
-              {!isOpen ? (
-                <svg
-                  className="block h-6 w-6"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6h16M4 12h16M4 18h16"
-                  />
-                </svg>
-              ) : (
-                <svg
-                  className="block h-6 w-6"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              )}
-            </button>
+              <Type className="w-5 h-5" />
+            </Button>
           </div>
         </div>
       </div>
-
-      {/* Mobile menu */}
-      {isOpen && (
-        <div className="md:hidden">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-            {links.map((link, index) => (
-              <Link
-                key={index}
-                to={link.to}
-                className="block px-3 py-2 rounded-md text-base font-medium text-foreground/80 hover:text-foreground hover:bg-accent"
-                onClick={() => setIsOpen(false)}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <div className="px-3 py-2">
-              <label htmlFor="theme-select" className="sr-only">Theme</label>
-              <select
-                id="theme-select"
-                value={theme}
-                onChange={(e) => setTheme(e.target.value)}
-                className="w-full px-3 py-2 rounded-md text-sm font-medium bg-accent text-foreground/80 hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                aria-label="Theme"
-              >
-                <option value="system">System</option>
-                <option value="light">Light</option>
-                <option value="dark">Dark</option>
-              </select>
-            </div>
-          </div>
-        </div>
-      )}
     </nav>
   );
 };
@@ -147,12 +103,6 @@ const Navbar = ({ logo, brandName, links, className = '' }) => {
 Navbar.propTypes = {
   logo: PropTypes.string,
   brandName: PropTypes.string,
-  links: PropTypes.arrayOf(
-    PropTypes.shape({
-      to: PropTypes.string.isRequired,
-      label: PropTypes.string.isRequired,
-    })
-  ).isRequired,
   className: PropTypes.string,
 };
 
