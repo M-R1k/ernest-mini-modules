@@ -14,7 +14,7 @@ const App = () => (
       <Toaster />
       <BrowserRouter>
         <Navbar 
-          logo="/logo-ernest-DUuBZcWT.png"
+          logo="/logo-ernest-DUuBZcWTinvert.png"
         />
         <Routes>
           <Route path="/" element={<Index />} />

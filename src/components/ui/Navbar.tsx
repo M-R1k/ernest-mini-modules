@@ -10,20 +10,13 @@ import {
   SelectValue,
 } from './select';
 
-const Navbar = ({ logo, brandName, className = '' }) => {
+const Navbar = ({ logo = '/logo-ernest-DUuBZcWTinvert.png', brandName, className = '' }) => {
   const [theme, setTheme] = useState(() => {
     try {
       return localStorage.getItem('theme') || 'system';
     } catch (_) {
       return 'system';
     }
-  });
-
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    return (localStorage.getItem('theme') || 'system') === 'dark' ||
-      ((localStorage.getItem('theme') || 'system') === 'system' && prefersDark);
   });
 
   const [textSize, setTextSize] = useState('normal');
@@ -44,7 +37,6 @@ const Navbar = ({ logo, brandName, className = '' }) => {
       const prefersDark = media ? media.matches : false;
       const isDark = theme === 'dark' || (theme === 'system' && prefersDark);
       document.documentElement.classList.toggle('dark', isDark);
-      setIsDarkMode(isDark);
     } catch (_) {}
   }, [theme]);
 
@@ -54,10 +46,9 @@ const Navbar = ({ logo, brandName, className = '' }) => {
         <div className="flex h-16 items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             {logo && (
-              <div className="relative h-8 w-auto">
+              <div className="relative h-16 w-auto">
                 <img
-                  className="h-full w-auto transition-[filter] duration-200"
-                  style={{ filter: isDarkMode ? 'invert(1)' : 'none' }}
+                  className="h-full w-auto md:h-20"
                   src={logo}
                   alt={brandName || 'Logo'}
                 />
