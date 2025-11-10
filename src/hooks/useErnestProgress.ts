@@ -88,7 +88,9 @@ export const useErnestProgress = () => {
     const completedCount = Object.values(progress).filter(
       (p) => p.completed
     ).length;
-    return totalModules > 0 ? Math.round((completedCount / totalModules) * 100) : 0;
+    // Ensure progress is capped at 100%
+    const calculatedProgress = totalModules > 0 ? Math.round((completedCount / totalModules) * 100) : 0;
+    return Math.min(calculatedProgress, 100);
   };
 
   const resetProgress = () => {

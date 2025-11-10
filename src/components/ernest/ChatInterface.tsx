@@ -33,11 +33,15 @@ export const ChatInterface = ({
   onToggleTip,
   onBackToMenu,
 }: ChatInterfaceProps) => {
+  // Tous les états et refs doivent être déclarés au début du composant
   const chatEndRef = useRef<HTMLDivElement>(null);
   const [showChoices, setShowChoices] = useState(false);
   const [displayedMessages, setDisplayedMessages] = useState<string[]>([]);
   const [isAutoPlaying, setIsAutoPlaying] = useState(false);
   const [headerContainer, setHeaderContainer] = useState<HTMLElement | null>(null);
+  
+  // Référence pour le conteneur du titre
+  const titleContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const container = document.getElementById('chat-interface-header');
@@ -123,118 +127,154 @@ export const ChatInterface = ({
 
   // Removed temporary colored answer card; feedback now appears as a normal chat message
 
-  const renderHeader = (className = '') => (
-    <div className={`flex items-center gap-3 ${className}`}>
-      <Button
-        variant="ghost"
-        size="sm"
-        onClick={onBackToMenu}
-        className="shrink-0 h-10 w-10 rounded-full bg-card border border-border/60 shadow-sm hover:bg-primary/5 hover:border-primary/30 transition-all flex items-center justify-center p-0 dark:bg-card/80 dark:border-border/40 dark:hover:bg-primary/10"
-        aria-label="Retour au menu"
-      >
-        <ArrowLeft className="h-6 w-6 text-foreground -ml-px dark:text-foreground/90" />
-      </Button>
-      <div className="flex-1 min-w-0">
-        <h2 className="text-sm font-semibold text-foreground/90 truncate">{module.title}</h2>
-        <div className="w-full bg-muted rounded-full h-1.5 mt-1.5 overflow-hidden">
-          <div
-            className="bg-primary h-full transition-all duration-500 ease-out"
-            style={{ width: `${progressPercentage}%` }}
-            role="progressbar"
-            aria-valuenow={progressPercentage}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label={`Progression: ${answeredCount} étapes sur ${totalSteps} complétées`}
-          />
-        </div>
-      </div>
-      <div className="text-sm font-medium text-muted-foreground tabular-nums">
-        {answeredCount}/{totalSteps}
-      </div>
-    </div>
-  );
+  const renderHeader = (className = '') => {
+    const handleTitleClick = () => {
+      // Afficher le titre complet dans une alerte au clic
+      alert(module.title);
+    };
 
-  return (
-    <>
-      {headerContainer ? createPortal(renderHeader('w-full max-w-3xl px-2'), headerContainer) : null}
-      <div className="flex flex-col h-[calc(100vh-64px)] max-h-[calc(100vh-64px)] bg-background pt-4">
-        {!headerContainer && (
-          <div className="bg-background/80 backdrop-blur-sm border-b border-border">
-            <div className="max-w-3xl mx-auto px-4 py-3">
-              {renderHeader('w-full')}
-            </div>
-          </div>
-        )}
-
-      {/* Chat Messages */}
-      <div className="flex-1 overflow-y-auto no-scrollbar p-4 space-y-4 select-none max-w-3xl w-full mx-auto h-[calc(100%-180px)]">
-        {/* Chat messages (including feedback as normal messages) */}
-        {conversationHistory.map((message) => (
-          <ChatBubble key={message.id} message={message} />
-        ))}
-
-        {/* Auto-displaying narrative messages */}
-        {isNarrativeStep && displayedMessages.map((text, idx) => (
-          <ChatBubble 
-            key={`narrative-${currentStep.id}-${idx}`} 
-            message={{ 
-              id: `narrative-${currentStep.id}-${idx}`, 
-              sender: 'ernest', 
-              text,
-              image: idx === 0 ? currentStep.image : undefined
-            }} 
-          />
-        ))}
-
-        {/* Removed colored answer card UI */}
-
-        {/* Removed dedicated feedback panel; feedback is now part of conversationHistory */}
-
-        {/* Tip */}
-        {showTip && (
-          <div className="p-4 rounded-[1.125rem] border bg-warning-light border-warning/30 animate-fade-in">
-            <div className="flex items-start gap-2">
-              <Lightbulb className="w-5 h-5 text-warning flex-shrink-0 mt-0.5" />
-              <div>
-                <p className="font-medium text-foreground mb-1">💡 Indice</p>
-                <p className="text-foreground/90 text-[0.9375rem]">{currentStep.tip}</p>
+    return (
+      <div className={`flex items-center gap-3 w-full ${className}`}>
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={onBackToMenu}
+          className="shrink-0 h-10 w-10 rounded-full bg-card border border-border/60 shadow-sm hover:bg-primary/5 hover:border-primary/30 transition-all flex items-center justify-center p-0 dark:bg-card/80 dark:border-border/40 dark:hover:bg-primary/10"
+          aria-label="Retour au menu"
+        >
+          <ArrowLeft className="h-6 w-6 text-foreground -ml-px dark:text-foreground/90" />
+        </Button>
+        <div className="flex-1 min-w-0 flex flex-col w-full">
+          <div 
+            ref={titleContainerRef}
+            className="w-full overflow-hidden relative flex-1"
+            style={{
+              display: 'flex',
+              alignItems: 'center'
+            }}
+          >
+            <div className="min-w-0 w-full">
+              <div className="relative w-full">
+                <h2
+                  className="text-sm font-semibold text-foreground/90 cursor-pointer w-full truncate px-2"
+                  onClick={handleTitleClick}
+                  title={module.title}
+                >
+                  {module.title}
+                </h2>
               </div>
             </div>
           </div>
-        )}
-
-        <div ref={chatEndRef} />
-      </div>
-
-      {/* Action Area */}
-      <div className="border-t border-border bg-card/50 backdrop-blur-sm">
-        <div className="max-w-3xl mx-auto px-4 py-4">
-          {!isNarrativeStep && !showFeedback && showChoices && (
-            <>
-              <ChoiceButtons
-                options={currentStep.options || []}
-                selectedOption={selectedOption}
-                showFeedback={showFeedback}
-                onSelect={onSelectOption}
-              />
-              {currentStep.tip && !showTip && (
-                <div className="flex justify-center w-full mt-3">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={onToggleTip}
-                    className="max-w-xs w-full rounded-full border-warning/40 hover:bg-warning/10 hover:border-warning/60 shadow-sm transition-all focus:ring-2 focus:ring-warning/60 focus:ring-offset-0 text-warning flex items-center justify-center gap-2"
-                  >
-                    <Lightbulb className="w-4 h-4 text-warning" />
-                    <span>Voir l'indice</span>
-                  </Button>
-                </div>
-              )}
-            </>
-          )}
+          <div className="w-full bg-muted rounded-full h-1.5 mt-1.5 overflow-hidden">
+            <div
+              className="bg-primary h-full transition-all duration-500 ease-out"
+              style={{ width: `${progressPercentage}%` }}
+              role="progressbar"
+              aria-valuenow={progressPercentage}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label={`Progression: ${answeredCount} étapes sur ${totalSteps} complétées`}
+            />
+          </div>
+        </div>
+        <div className="text-sm font-medium text-muted-foreground tabular-nums whitespace-nowrap">
+          {answeredCount}/{totalSteps}
         </div>
       </div>
+    );
+  };
+
+  // Calcul de la hauteur disponible pour la zone de chat
+  const chatContainerStyle = {
+    height: 'calc(100vh - 200px)', // Hauteur ajustée pour laisser de la place à l'en-tête et aux contrôles
+    minHeight: '300px' // Hauteur minimale pour assurer la visibilité
+  };
+
+  return (
+    <div className="w-screen h-screen overflow-hidden bg-background flex flex-col">
+      {headerContainer ? createPortal(renderHeader('w-full max-w-3xl px-2'), headerContainer) : null}
+      
+      {/* En-tête fixe si non dans un conteneur */}
+      {!headerContainer && (
+        <div className="bg-background/80 backdrop-blur-sm border-b border-border w-full flex-shrink-0">
+          <div className="w-full max-w-5xl mx-auto px-4 py-3">
+            {renderHeader('w-full')}
+          </div>
+        </div>
+      )}
+
+      {/* Conteneur principal avec hauteur fixe */}
+      <div className="flex-1 flex flex-col overflow-hidden">
+        {/* Zone de messages avec défilement */}
+        <div 
+          className="w-full max-w-5xl mx-auto px-4 py-2 overflow-y-auto no-scrollbar"
+          style={chatContainerStyle}
+        >
+          <div className="space-y-4">
+            {/* Messages de la conversation */}
+            {conversationHistory.map((message) => (
+              <ChatBubble key={message.id} message={message} />
+            ))}
+
+            {/* Messages narratifs */}
+            {isNarrativeStep && displayedMessages.map((text, idx) => (
+              <ChatBubble 
+                key={`narrative-${currentStep.id}-${idx}`} 
+                message={{ 
+                  id: `narrative-${currentStep.id}-${idx}`, 
+                  sender: 'ernest', 
+                  text,
+                  image: idx === 0 ? currentStep.image : undefined
+                }} 
+              />
+            ))}
+
+            {/* Indice */}
+            {showTip && (
+              <div className="p-4 rounded-[1.125rem] border bg-warning-light border-warning/30 animate-fade-in">
+                <div className="flex items-start gap-2">
+                  <Lightbulb className="w-5 h-5 text-warning flex-shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-medium text-foreground mb-1">💡 Indice</p>
+                    <p className="text-foreground/90 text-[0.9375rem]">{currentStep.tip}</p>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div ref={chatEndRef} />
+          </div>
+        </div>
+
+        {/* Zone d'action fixe en bas */}
+        <div className="border-t border-border bg-card/50 backdrop-blur-sm w-full flex-shrink-0">
+          <div className="max-w-5xl mx-auto px-4 py-4 w-full">
+            {!isNarrativeStep && !showFeedback && showChoices && (
+              <>
+                <ChoiceButtons
+                  options={currentStep.options || []}
+                  selectedOption={selectedOption}
+                  showFeedback={showFeedback}
+                  onSelect={onSelectOption}
+                />
+                {currentStep.tip && !showTip && (
+                  <div className="flex justify-center w-full mt-3">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={onToggleTip}
+                      className="max-w-xs w-full rounded-full border-warning/40 hover:bg-warning/10 hover:border-warning/60 shadow-sm transition-all focus:ring-2 focus:ring-warning/60 focus:ring-offset-0 text-warning flex items-center justify-center gap-2"
+                    >
+                      <Lightbulb className="w-4 h-4 text-warning" />
+                      <span>Voir l'indice</span>
+                    </Button>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+        </div>
       </div>
-    </>
+    </div>
   );
 };

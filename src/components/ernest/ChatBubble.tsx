@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ConversationMessage } from '@/types/ernest';
 import { Sparkles } from 'lucide-react';
 
@@ -17,16 +17,18 @@ export const ChatBubble = ({ message }: ChatBubbleProps) => {
     const node = wrapperRef.current;
     if (!node) return;
 
-    node.classList.remove('message-appear-active');
-    const frame = requestAnimationFrame(() => {
+    // Ne pas réinitialiser l'animation si le message existe déjà
+    if (node.classList.contains('message-appear-active')) return;
+    
+    // Déclencher l'animation après un court délai pour assurer que le DOM est prêt
+    const timeoutId = setTimeout(() => {
       node.classList.add('message-appear-active');
-    });
+    }, 10);
 
     return () => {
-      cancelAnimationFrame(frame);
-      node.classList.remove('message-appear-active');
+      clearTimeout(timeoutId);
     };
-  }, [message.id, message.typing, message.text]);
+  }, [message.id]); // Ne dépendre que de l'ID du message
 
   const bubbleBaseClass = isErnest
     ? 'chat-bubble-ernest'
@@ -36,6 +38,23 @@ export const ChatBubble = ({ message }: ChatBubbleProps) => {
         ? 'chat-bubble-user-incorrect'
         : 'chat-bubble-user';
 
+  const [showTyping, setShowTyping] = useState(!!message.typing);
+  const [showContent, setShowContent] = useState(!message.typing);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const typingRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!message.typing && showTyping) {
+      // Commencer la transition de fondu
+      const timer = setTimeout(() => {
+        setShowTyping(false);
+        setShowContent(true);
+      }, 300); // Temps pour le fondu de sortie
+      
+      return () => clearTimeout(timer);
+    }
+  }, [message.typing, showTyping]);
+
   return (
     <div
       ref={wrapperRef}
@@ -44,30 +63,39 @@ export const ChatBubble = ({ message }: ChatBubbleProps) => {
       }`}
     >
       {isErnest && (
-        <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center bg-gradient-to-br from-sky-100 to-blue-200 text-blue-600 shadow-sm ring-1 ring-primary/20 ${message.typing ? '' : 'animate-pulse'}`}>
+        <div className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center bg-gradient-to-br from-sky-100 to-blue-200 text-blue-600 shadow-sm ring-1 ring-primary/20">
           <Sparkles className="w-5 h-5" />
         </div>
       )}
       
-      <div
-        className={`${bubbleBaseClass} ${message.typing && isErnest ? 'chat-bubble-typing' : ''}`}
-      >
-        {message.typing ? (
+      <div className={`${bubbleBaseClass} relative`}>
+        {/* Conteneur pour les points de suspension avec transition */}
+        <div 
+          ref={typingRef}
+          className={`transition-opacity duration-300 ${showTyping ? 'opacity-100' : 'opacity-0 absolute'}`}
+          aria-hidden={!showTyping}
+        >
           <div className="typing-dots" aria-label="En train d'écrire">
             <span className="typing-dot" />
             <span className="typing-dot" />
             <span className="typing-dot" />
           </div>
-        ) : (
+        </div>
+        
+        {/* Contenu du message avec transition */}
+        <div 
+          ref={contentRef}
+          className={`transition-opacity duration-300 ${showContent ? 'opacity-100' : 'opacity-0'}`}
+        >
           <p className="leading-relaxed whitespace-pre-line">{message.text}</p>
-        )}
-        {message.image && isErnest && (
-          <img 
-            src={message.image} 
-            alt="Illustration de la conversation sur la cybersécurité" 
-            className="mt-3 rounded-lg w-full max-w-md"
-          />
-        )}
+          {message.image && isErnest && (
+            <img 
+              src={message.image} 
+              alt="Illustration de la conversation sur la cybersécurité" 
+              className="mt-3 rounded-lg w-full max-w-md"
+            />
+          )}
+        </div>
       </div>
 
       {!isErnest && (

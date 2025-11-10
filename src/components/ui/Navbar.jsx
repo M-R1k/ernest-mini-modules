@@ -5,7 +5,7 @@ import Button from './Button';
 import { Type } from 'lucide-react';
 
 const Navbar = ({ 
-  logo, 
+  logo = '/logo-ernest-DUuBZcWT.png', 
   brandName, 
   className = ''
 }) => {
@@ -15,6 +15,19 @@ const Navbar = ({
       return localStorage.getItem('theme') || 'system';
     } catch (_) {
       return 'system';
+    }
+  });
+
+  // Track system dark mode preference to support "system" theme and react to changes
+  const [prefersDark, setPrefersDark] = useState(() => {
+    try {
+      return (
+        typeof window !== 'undefined' &&
+        window.matchMedia &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches
+      );
+    } catch (_) {
+      return false;
     }
   });
 
@@ -56,15 +69,37 @@ const Navbar = ({
     document.body.style.display = '';
   };
 
+  // Listen for system theme changes
+  useEffect(() => {
+    try {
+      const media = window.matchMedia('(prefers-color-scheme: dark)');
+      const listener = (e) => setPrefersDark(e.matches);
+      if (media.addEventListener) {
+        media.addEventListener('change', listener);
+      } else {
+        media.addListener(listener);
+      }
+      return () => {
+        if (media.removeEventListener) {
+          media.removeEventListener('change', listener);
+        } else {
+          media.removeListener(listener);
+        }
+      };
+    } catch (_) {}
+  }, []);
+
+  // Apply theme and persist selection
   useEffect(() => {
     try {
       localStorage.setItem('theme', theme);
-      const media = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
-      const prefersDark = media ? media.matches : false;
       const isDark = theme === 'dark' || (theme === 'system' && prefersDark);
       document.documentElement.classList.toggle('dark', isDark);
     } catch (_) {}
-  }, [theme]);
+  }, [theme, prefersDark]);
+
+  const isDarkMode = theme === 'dark' || (theme === 'system' && prefersDark);
+  const logoSrc = isDarkMode ? '/logo-ernest-DUuBZcWTinvert.png' : (logo || '/logo-ernest-DUuBZcWT.png');
 
   return (
     <nav className={`bg-background/80 backdrop-blur-sm border-b border-border ${className}`}>
@@ -74,7 +109,7 @@ const Navbar = ({
           <div className="flex items-center space-x-4">
             {!hideLogo && logo && (
               <div className="flex-shrink-0">
-                <img className="h-10 w-auto" src={logo} alt={brandName || 'Logo'} />
+                <img className="h-10 w-auto" src={logoSrc} alt={brandName || 'Logo'} />
               </div>
             )}
             <div className={`${hideLogo ? 'flex-1' : 'flex-1 min-w-0'}`}>

@@ -14,10 +14,7 @@ const NavbarWrapper = () => {
   const { hideLogo } = useNavbar();
   
   return (
-    <NavbarComponent 
-      logo="/logo-ernest-DUuBZcWTinvert.png"
-      hideLogo={hideLogo}
-    />
+    <NavbarComponent hideLogo={hideLogo} />
   );
 };
 

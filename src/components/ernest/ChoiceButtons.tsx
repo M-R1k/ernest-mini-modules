@@ -30,17 +30,41 @@ export const ChoiceButtons = ({
             onClick={() => onSelect(option.id)}
             disabled={disabled || showFeedback}
             aria-label={option.label}
-            className={`w-full p-4 rounded-xl border border-border bg-card hover:bg-muted/50 transition-all duration-200 ${
-              answered ? 'opacity-100' : 'hover:border-primary/50 hover:shadow-sm'
-            } ${isCorrect ? 'ring-2 ring-success' : ''} ${
-              isIncorrect ? 'ring-2 ring-error' : ''
-            } focus:outline-none focus:ring-2 focus:ring-primary/50`}
+            className={`group relative w-full p-4 rounded-xl transition-all duration-300 transform ${
+              !answered && 'active:translate-y-1 hover:-translate-y-0.5'
+            } ${
+              isCorrect 
+                ? 'bg-gradient-to-br from-success/90 to-success/70 shadow-lg shadow-success/20 ring-2 ring-success/30' 
+                : isIncorrect 
+                  ? 'bg-gradient-to-br from-error/90 to-error/70 shadow-lg shadow-error/20 ring-2 ring-error/30'
+                  : 'bg-gradient-to-br from-card to-muted/80 shadow-md hover:shadow-lg border border-border/50 hover:border-primary/30 hover:shadow-primary/10'
+            } ${!answered ? 'hover:shadow-xl' : ''} ${
+              disabled ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'
+            } focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background`}
           >
-            <div className="flex flex-col items-center justify-center text-center gap-1 w-full">
-              <span className="w-full text-foreground leading-relaxed">{option.label}</span>
+            {/* Effet de brillance au survol */}
+            {!answered && !disabled && (
+              <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-white/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+            )}
+            
+            {/* Contenu du bouton */}
+            <div className="relative z-10 flex flex-col items-center justify-center text-center gap-2 w-full">
+              <span className={`w-full leading-relaxed font-medium ${
+                isCorrect || isIncorrect ? 'text-white' : 'text-foreground'
+              }`}>
+                {option.label}
+              </span>
               {answered && isSelected && (
-                <span className={`inline-flex items-center justify-center w-5 h-5 rounded-full ${isCorrect ? 'bg-success/20 text-success' : 'bg-error/20 text-error'}`}>
-                  {isCorrect ? <Check className="w-4 h-4" /> : <X className="w-4 h-4" />}
+                <span className={`inline-flex items-center justify-center w-6 h-6 rounded-full ${
+                  isCorrect 
+                    ? 'bg-white/20 text-white' 
+                    : 'bg-white/20 text-white'
+                }`}>
+                  {isCorrect ? (
+                    <Check className="w-4 h-4" strokeWidth={3} />
+                  ) : (
+                    <X className="w-4 h-4" strokeWidth={3} />
+                  )}
                 </span>
               )}
             </div>

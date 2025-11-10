@@ -18,10 +18,10 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 20%;
 
-    /* Ernest Blue - Bright modern blue like #1890ff */
-    --primary: 205 100% 50%;
+    /* Primary color - #3b82f6 */
+    --primary: 217 91% 60%;
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 205 100% 60%;
+    --primary-glow: 217 91% 70%;
 
     /* Success - Correct answers */
     --success: 142 71% 45%;
@@ -52,7 +52,7 @@ All colors MUST be HSL.
 
     --border: 210 10% 90%;
     --input: 210 10% 90%;
-    --ring: 205 100% 50%;
+    --ring: 217 91% 60%;
 
     --radius: 0.75rem;
 
@@ -62,7 +62,7 @@ All colors MUST be HSL.
     
     /* Chat specific */
     --chat-ernest: 215 100% 96%;
-    --chat-user: 215 100% 55%;
+    --chat-user: 217 91% 60%;
     --chat-user-text: 0 0% 100%;
     
     /* Animations */
@@ -83,7 +83,7 @@ All colors MUST be HSL.
 
     --sidebar-border: 220 13% 91%;
 
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-ring: 217 91% 60%;
 
     /* Chat bubble light surface (used in dark mode too) */
     --bubble: 0 0% 100%;
@@ -153,6 +153,19 @@ All colors MUST be HSL.
 @layer base {
   * {
     @apply border-border;
+    max-width: 100%; /* Empêche tout débordement horizontal */
+  }
+
+  /* Empêche le défilement horizontal sur tout le document */
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  /* S'assure que les conteneurs ne dépassent pas de leur parent */
+  div, section, article, header, footer, main, aside, nav, figure, figcaption {
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
   body {
@@ -188,17 +201,66 @@ All colors MUST be HSL.
 
   /* Reduced motion support */
   @media (prefers-reduced-motion: reduce) {
+    /* Respect reduced motion for global transitions, but do NOT completely kill
+       our core feedback/UX animations. Keep them short instead of 0.01ms which
+       effectively disables them. */
     *,
     *::before,
     *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+      transition-duration: 0.15s !important;
     }
-    /* Keep a minimal fade for message appearance for better UX even in reduced motion */
-    .message-appear-active { animation-duration: 0.01ms !important; }
+
+    /* Keep chat/message animations subtle but visible */
+    .message-appear-active {
+      animation-duration: 0.18s !important;
+    }
+
+    .typing-dot {
+      animation-duration: 0.9s !important;
+    }
   }
 }
+
+/* Animations pour les messages du chat */
+@keyframes messageAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animation de frappe */
+@keyframes typing {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.message-appear {
+  opacity: 0;
+  transform: translateY(8px);
+  will-change: opacity, transform;
+  transition: opacity 0.35s cubic-bezier(0.25, 0.1, 0.25, 1), 
+              transform 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.message-appear-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Animation pour les points de frappe */
+.typing-dots span {
+  animation: typing 1.4s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(1) { animation-delay: 0s; }
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
 
 @layer utilities {
   /* Ernest Chat specific utilities */
@@ -303,36 +365,29 @@ All colors MUST be HSL.
     background: hsl(var(--primary));
     opacity: 0.4;
     will-change: transform, opacity;
-    animation: typing-pulse 1.4s infinite ease-in-out;
+    animation: typing-dot 1.4s infinite ease-in-out;
   }
 
   .typing-dot:nth-child(1) { animation-delay: 0s; }
   .typing-dot:nth-child(2) { animation-delay: 0.25s; }
   .typing-dot:nth-child(3) { animation-delay: 0.5s; }
 
-  /* Message appearance animation */
+  /* Animation d'apparition des messages */
   .message-appear {
     opacity: 0;
-    transform: translateY(8px) scale(0.99);
+    transform: translateY(6px) scale(0.98);
     will-change: transform, opacity;
+    /* État initial invisible mais présent dans le flux */
+    visibility: visible;
+    height: auto;
+    overflow: hidden;
   }
 
   .message-appear-active {
-    animation: messageAppear 0.3s ease-out forwards;
+    animation: message-appear 0.3s ease-out forwards;
   }
-
-  @keyframes typing-pulse {
-    0%, 100% {
-      transform: translateY(1px) scale(0.9);
-      opacity: 0.35;
-    }
-    50% {
-      transform: translateY(-1px) scale(1.08);
-      opacity: 0.95;
-    }
-  }
-
-  @keyframes messageAppear {
+  
+  @keyframes message-appear {
     from {
       opacity: 0;
       transform: translateY(6px) scale(0.98);
@@ -342,5 +397,4 @@ All colors MUST be HSL.
       transform: translateY(0) scale(1);
     }
   }
-
 }

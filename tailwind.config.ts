@@ -86,18 +86,32 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        // Fade-in utilisé dans WelcomeScreen, ChoiceButtons, ChatInterface, etc.
         "fade-in": {
           from: { opacity: "0", transform: "translateY(8px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
+        // Slide-in latéral si besoin
         "slide-in": {
-          from: { transform: "translateX(-100%)" },
-          to: { transform: "translateX(0)" },
+          from: { transform: "translateX(-8px)", opacity: "0" },
+          to: { transform: "translateX(0)", opacity: "1" },
         },
+        // Scale-in utilisé dans ModuleSummary
         "scale-in": {
-          from: { transform: "scale(0.95)", opacity: "0" },
+          from: { transform: "scale(0.96)", opacity: "0" },
           to: { transform: "scale(1)", opacity: "1" },
         },
+        // Apparition des bulles de chat (message-appear / message-appear-active)
+        "message-appear": {
+          from: { opacity: "0", transform: "translateY(6px) scale(0.98)" },
+          to: { opacity: "1", transform: "translateY(0) scale(1)" },
+        },
+        // Typing dots (déjà utilisés dans ChatBubble)
+        "typing-dot": {
+          "0%, 100%": { transform: "translateY(1px) scale(0.9)", opacity: "0.35" },
+          "50%": { transform: "translateY(-1px) scale(1.08)", opacity: "0.95" },
+        },
+        // Lueur douce (non bloquante)
         "pulse-glow": {
           "0%, 100%": { opacity: "1" },
           "50%": { opacity: "0.7" },
@@ -106,9 +120,11 @@ export default {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "fade-in": "fade-in 0.3s ease-out",
-        "slide-in": "slide-in 0.3s ease-out",
-        "scale-in": "scale-in 0.2s ease-out",
+        "fade-in": "fade-in 0.35s ease-out both",
+        "slide-in": "slide-in 0.35s ease-out both",
+        "scale-in": "scale-in 0.25s ease-out both",
+        "message-appear": "message-appear 0.28s ease-out both",
+        "typing-dot": "typing-dot 1.4s ease-in-out infinite",
         "pulse-glow": "pulse-glow 2s ease-in-out infinite",
       },
     },
