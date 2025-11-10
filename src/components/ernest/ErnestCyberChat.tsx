@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { ErnestCyberChatProps, ErnestState, ConversationMessage, Module, Step } from '@/types/ernest';
 import { useErnestProgress } from '@/hooks/useErnestProgress';
+import { useNavbar } from '@/contexts/NavbarContext';
 import defaultModulesData from '@/data/modules.json';
 import { WelcomeScreen } from './WelcomeScreen';
 import { ModuleMenu } from './ModuleMenu';
@@ -14,6 +15,7 @@ export const ErnestCyberChat = ({
 }: ErnestCyberChatProps) => {
   const modules = (customModules || defaultModulesData.modules) as Module[];
   const progressHook = useErnestProgress();
+  const { setHideLogo, setHideControls } = useNavbar();
 
   const [state, setState] = useState<ErnestState>({
     currentView: 'menu',
@@ -25,6 +27,13 @@ export const ErnestCyberChat = ({
     conversationHistory: [],
     progress: progressHook.progress,
   });
+
+  // Show/hide logo and controls based on current view
+  useEffect(() => {
+    const isChatView = state.currentView === 'module' || state.currentView === 'summary';
+    setHideLogo(isChatView);
+    setHideControls(isChatView);
+  }, [state.currentView, setHideLogo, setHideControls]);
 
   // Apply custom theme if provided
   useEffect(() => {
@@ -134,12 +143,16 @@ export const ErnestCyberChat = ({
       stepId: state.currentStep.id,
     };
 
-    const ernestFeedback: ConversationMessage = {
-      id: `fbk-${state.currentStep.id}`,
-      sender: 'ernest',
-      text: option.feedback,
-      stepId: state.currentStep.id,
-    };
+    const currentStepId = state.currentStep.id;
+    const feedbackText = option.feedback?.trim();
+    const ernestFeedback: ConversationMessage | null = feedbackText
+      ? {
+          id: `fbk-${currentStepId}`,
+          sender: 'ernest',
+          text: feedbackText,
+          stepId: currentStepId,
+        }
+      : null;
 
     setState((prev) => ({
       ...prev,
@@ -148,13 +161,19 @@ export const ErnestCyberChat = ({
     }));
 
     setTimeout(() => {
-      setState((prev) => ({
-        ...prev,
-        showFeedback: true,
-        conversationHistory: prev.conversationHistory
-          .filter((m) => m.id !== typingId)
-          .concat(ernestFeedback),
-      }));
+      setState((prev) => {
+        const updatedHistory = prev.conversationHistory.filter((m) => m.id !== typingId);
+
+        if (ernestFeedback) {
+          updatedHistory.push(ernestFeedback);
+        }
+
+        return {
+          ...prev,
+          showFeedback: true,
+          conversationHistory: updatedHistory,
+        };
+      });
     }, 700);
 
     // Mark step as answered
@@ -220,6 +239,8 @@ export const ErnestCyberChat = ({
       showFeedback: false,
       showTip: false,
     }));
+    setHideLogo(false);
+    setHideControls(false);
   };
 
   const handleContinueFromSummary = () => {

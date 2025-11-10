@@ -16,7 +16,7 @@ export const ModuleMenu = ({
   onSelectModule,
 }: ModuleMenuProps) => {
   const getMotivationalMessage = () => {
-    if (overallProgress === 100) return "🏆 Champion ! Tous les modules sont complétés !";
+    if (overallProgress === 100) return "Champion ! Tous les modules sont complétés !";
     if (overallProgress >= 80) return "🌟 Presque au sommet ! Encore un petit effort !";
     if (overallProgress >= 60) return "🚀 Vous êtes sur la bonne voie !";
     if (overallProgress >= 40) return "💪 Continuez, vous progressez bien !";
@@ -74,14 +74,18 @@ export const ModuleMenu = ({
             // Map module IDs to Lucide icons
             const getModuleIcon = (id: string) => {
               switch (id) {
+                case 'cyberharcelement':
                 case 'harcelement':
                   return <Users className="w-6 h-6 text-blue-500" />;
                 case 'phishing_cible':
                   return <ShieldAlert className="w-6 h-6 text-orange-500" />;
+                case 'fuite_de_donnees':
                 case 'fuite_donnees':
                   return <AlertTriangle className="w-6 h-6 text-red-500" />;
+                case 'mots_de_passe':
                 case 'mdp':
                   return <Lock className="w-6 h-6 text-purple-500" />;
+                case 'faux_conseiller':
                 case 'faux_banque':
                   return <Smartphone className="w-6 h-6 text-green-500" />;
                 default:

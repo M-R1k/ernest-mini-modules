@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Module, Step, ConversationMessage, Progress } from '@/types/ernest';
 import { ChatBubble } from './ChatBubble';
 import { ChoiceButtons } from './ChoiceButtons';
@@ -36,6 +37,18 @@ export const ChatInterface = ({
   const [showChoices, setShowChoices] = useState(false);
   const [displayedMessages, setDisplayedMessages] = useState<string[]>([]);
   const [isAutoPlaying, setIsAutoPlaying] = useState(false);
+  const [headerContainer, setHeaderContainer] = useState<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const container = document.getElementById('chat-interface-header');
+    if (container) {
+      setHeaderContainer(container);
+    }
+
+    return () => {
+      setHeaderContainer(null);
+    };
+  }, []);
 
   const latestUserMessage = useMemo(() => {
     return [...conversationHistory]
@@ -47,6 +60,10 @@ export const ChatInterface = ({
   const selectedOptionData = currentStep.options?.find(
     (opt) => opt.id === selectedOption
   );
+
+  const answeredCount = progress.answeredSteps.length;
+  const totalSteps = module.steps.length || 1;
+  const progressPercentage = (answeredCount / totalSteps) * 100;
 
   useEffect(() => {
     // Scroll to bottom when new messages arrive, avoid fighting with CSS animations
@@ -106,41 +123,48 @@ export const ChatInterface = ({
 
   // Removed temporary colored answer card; feedback now appears as a normal chat message
 
-  return (
-    <div className="flex flex-col h-[calc(100vh-64px)] max-h-[calc(100vh-64px)] bg-background">
-      {/* Merged Header with progress and back button */}
-      <div className="bg-background/80 backdrop-blur-sm border-b border-border">
-        <div className="max-w-3xl mx-auto px-4">
-          <div className="flex items-center gap-3 py-3">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={onBackToMenu}
-              className="shrink-0 h-10 w-10 rounded-full bg-card border border-border/60 shadow-sm hover:bg-primary/5 hover:border-primary/30 ml-2 transition-all flex items-center justify-center p-0 dark:bg-card/80 dark:border-border/40 dark:hover:bg-primary/10"
-              aria-label="Retour au menu"
-            >
-              <ArrowLeft className="h-6 w-6 text-foreground -ml-px dark:text-foreground/90" />
-            </Button>
-            <div className="flex-1 min-w-0">
-              <h2 className="text-sm font-semibold text-foreground/90">{module.title}</h2>
-              <div className="w-full bg-muted rounded-full h-1.5 mt-1.5 overflow-hidden">
-                <div
-                  className="bg-primary h-full transition-all duration-500 ease-out"
-                  style={{ width: `${(progress.answeredSteps.length / module.steps.length) * 100}%` }}
-                  role="progressbar"
-                  aria-valuenow={(progress.answeredSteps.length / module.steps.length) * 100}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-label={`Progression: ${progress.answeredSteps.length} étapes sur ${module.steps.length} complétées`}
-                />
-              </div>
-            </div>
-            <div className="text-sm font-medium text-muted-foreground">
-              {progress.answeredSteps.length}/{module.steps.length}
-            </div>
-          </div>
+  const renderHeader = (className = '') => (
+    <div className={`flex items-center gap-3 ${className}`}>
+      <Button
+        variant="ghost"
+        size="sm"
+        onClick={onBackToMenu}
+        className="shrink-0 h-10 w-10 rounded-full bg-card border border-border/60 shadow-sm hover:bg-primary/5 hover:border-primary/30 transition-all flex items-center justify-center p-0 dark:bg-card/80 dark:border-border/40 dark:hover:bg-primary/10"
+        aria-label="Retour au menu"
+      >
+        <ArrowLeft className="h-6 w-6 text-foreground -ml-px dark:text-foreground/90" />
+      </Button>
+      <div className="flex-1 min-w-0">
+        <h2 className="text-sm font-semibold text-foreground/90 truncate">{module.title}</h2>
+        <div className="w-full bg-muted rounded-full h-1.5 mt-1.5 overflow-hidden">
+          <div
+            className="bg-primary h-full transition-all duration-500 ease-out"
+            style={{ width: `${progressPercentage}%` }}
+            role="progressbar"
+            aria-valuenow={progressPercentage}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={`Progression: ${answeredCount} étapes sur ${totalSteps} complétées`}
+          />
         </div>
       </div>
+      <div className="text-sm font-medium text-muted-foreground tabular-nums">
+        {answeredCount}/{totalSteps}
+      </div>
+    </div>
+  );
+
+  return (
+    <>
+      {headerContainer ? createPortal(renderHeader('w-full max-w-3xl px-2'), headerContainer) : null}
+      <div className="flex flex-col h-[calc(100vh-64px)] max-h-[calc(100vh-64px)] bg-background pt-4">
+        {!headerContainer && (
+          <div className="bg-background/80 backdrop-blur-sm border-b border-border">
+            <div className="max-w-3xl mx-auto px-4 py-3">
+              {renderHeader('w-full')}
+            </div>
+          </div>
+        )}
 
       {/* Chat Messages */}
       <div className="flex-1 overflow-y-auto no-scrollbar p-4 space-y-4 select-none max-w-3xl w-full mx-auto h-[calc(100%-180px)]">
@@ -210,6 +234,7 @@ export const ChatInterface = ({
           )}
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 };

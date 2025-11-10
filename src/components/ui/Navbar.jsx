@@ -1,9 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
+import { useNavbar } from '@/contexts/NavbarContext';
 import Button from './Button';
 import { Type } from 'lucide-react';
 
-const Navbar = ({ logo, brandName, className = '' }) => {
+const Navbar = ({ 
+  logo, 
+  brandName, 
+  className = ''
+}) => {
+  const { hideLogo, hideControls } = useNavbar();
   const [theme, setTheme] = useState(() => {
     try {
       return localStorage.getItem('theme') || 'system';
@@ -61,39 +67,47 @@ const Navbar = ({ logo, brandName, className = '' }) => {
   }, [theme]);
 
   return (
-    <nav className={`bg-background shadow-sm ${className}`}>
+    <nav className={`bg-background/80 backdrop-blur-sm border-b border-border ${className}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
-          <div className="flex items-center">
-            {logo && (
-              <div className="flex-shrink-0 flex items-center">
-                <img className="h-8 w-auto" src={logo} alt={brandName || 'Logo'} />
+        <div className="flex items-center justify-between py-2">
+          {/* Partie gauche avec logo (optionnel) et titre du module */}
+          <div className="flex items-center space-x-4">
+            {!hideLogo && logo && (
+              <div className="flex-shrink-0">
+                <img className="h-10 w-auto" src={logo} alt={brandName || 'Logo'} />
               </div>
             )}
+            <div className={`${hideLogo ? 'flex-1' : 'flex-1 min-w-0'}`}>
+              <div id="chat-interface-header" className="h-full flex items-center" />
+            </div>
           </div>
 
-          <div className="flex items-center space-x-3">
-            <select
-              value={theme}
-              onChange={(e) => setTheme(e.target.value)}
-              className="px-3 py-2 rounded-md text-sm font-medium bg-accent text-foreground/80 hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-              aria-label="Theme"
-            >
-              <option value="system">System</option>
-              <option value="light">Light</option>
-              <option value="dark">Dark</option>
-            </select>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleTextSizeChange}
-              className="rounded-full shadow-lg bg-card hover:bg-accent"
-              aria-label={`Taille de texte: ${textSize}`}
-              title="Changer la taille du texte"
-            >
-              <Type className="w-5 h-5" />
-            </Button>
-          </div>
+          {/* Partie droite avec contrôles */}
+          {!hideControls && (
+            <div className="flex items-center space-x-2">
+              <select
+                value={theme}
+                onChange={(e) => setTheme(e.target.value)}
+                className="px-3 py-1.5 rounded-md text-sm font-medium bg-accent text-foreground/80 hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary h-9 w-[120px]"
+                aria-label="Theme"
+              >
+                <option value="system">Système</option>
+                <option value="light">Clair</option>
+                <option value="dark">Sombre</option>
+              </select>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleTextSizeChange}
+                className="h-9 w-9 p-0 rounded-full flex items-center justify-center shadow-lg bg-card hover:bg-accent"
+                aria-label={`Taille de texte: ${textSize}`}
+                title="Changer la taille du texte"
+              >
+                <Type className="w-4 h-4" />
+                <span className="sr-only">Changer la taille du texte</span>
+              </Button>
+            </div>
+          )}
         </div>
       </div>
     </nav>
