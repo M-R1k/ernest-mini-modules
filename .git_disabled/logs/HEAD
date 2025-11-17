@@ -1,0 +1,16 @@
+0000000000000000000000000000000000000000 03b78603f2d99fdedb269f02baec467e16e4cc53 victorgarcia-cyber <victor.garcia@clic-et-moi.com> 1762444738 +0100	commit (initial): Initial commit
+03b78603f2d99fdedb269f02baec467e16e4cc53 03b78603f2d99fdedb269f02baec467e16e4cc53 victorgarcia-cyber <victor.garcia@clic-et-moi.com> 1762444781 +0100	checkout: moving from master to main
+03b78603f2d99fdedb269f02baec467e16e4cc53 5da15fa9719681168dccb30945d50b501c73b79b victorgarcia-cyber <victor.garcia@clic-et-moi.com> 1762444852 +0100	commit: first commit
+5da15fa9719681168dccb30945d50b501c73b79b 0000000000000000000000000000000000000000 victorgarcia-cyber <victor.garcia@clic-et-moi.com> 1762444853 +0100	Branch: renamed refs/heads/main to refs/heads/main
+5da15fa9719681168dccb30945d50b501c73b79b 5da15fa9719681168dccb30945d50b501c73b79b victorgarcia-cyber <victor.garcia@clic-et-moi.com> 1762444853 +0100	Branch: renamed refs/heads/main to refs/heads/main
+5da15fa9719681168dccb30945d50b501c73b79b aa2498eb6e5759421e7253aa8454a89acfe511bb victorgarcia-cyber <victor.garcia@clic-et-moi.com> 1762445042 +0100	commit: fix deploy
+aa2498eb6e5759421e7253aa8454a89acfe511bb e20645b5821b730104dd20fcb66ce6f6ba5fef68 victorgarcia-cyber <victor.garcia@clic-et-moi.com> 1762445166 +0100	commit: fix
+e20645b5821b730104dd20fcb66ce6f6ba5fef68 69505a24bb97287122ee8f8805503424512e2db3 victorgarcia-cyber <victor.garcia@clic-et-moi.com> 1762445464 +0100	commit: fix
+69505a24bb97287122ee8f8805503424512e2db3 09d992e5b5e7831482768f4ae2f87ee590f7e6eb victorgarcia-cyber <victor.garcia@clic-et-moi.com> 1762445928 +0100	commit: fix
+09d992e5b5e7831482768f4ae2f87ee590f7e6eb 21acf08e9b85703d93f189dd028aa98531243892 victorgarcia-cyber <victor.garcia@clic-et-moi.com> 1762448222 +0100	commit: fix
+21acf08e9b85703d93f189dd028aa98531243892 1f8181c75e6da85016edefe492b12c4cfbc858ea victorgarcia-cyber <victor.garcia@clic-et-moi.com> 1762450122 +0100	commit: system mode
+1f8181c75e6da85016edefe492b12c4cfbc858ea f42102585f67964c3554647d4fde3a7bb70ed190 victorgarcia-cyber <victor.garcia@clic-et-moi.com> 1762523271 +0100	commit: v2
+f42102585f67964c3554647d4fde3a7bb70ed190 d20c3f1d176375cce25773953275a0b7819a604e victorgarcia-cyber <victor.garcia@clic-et-moi.com> 1762529558 +0100	commit: logo dark
+d20c3f1d176375cce25773953275a0b7819a604e c29120ef7d5aa873042c3cd53bbd59db29d0416c victorgarcia-cyber <victor.garcia@clic-et-moi.com> 1762529898 +0100	commit: ui ux fix
+c29120ef7d5aa873042c3cd53bbd59db29d0416c c29b2bab3a5637994b3f5551646d5c756f6532cb victorgarcia-cyber <victor.garcia@clic-et-moi.com> 1762764272 +0100	commit: v3
+c29b2bab3a5637994b3f5551646d5c756f6532cb f1440aa0ff024d686d41cf942f7aeeeb991581a7 victorgarcia-cyber <victor.garcia@clic-et-moi.com> 1762792216 +0100	commit: ui fix
