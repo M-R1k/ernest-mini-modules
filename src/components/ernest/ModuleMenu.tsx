@@ -25,10 +25,9 @@ export const ModuleMenu = ({
   };
 
   return (
-    <div className="min-h-screen bg-white p-6 pb-[80px]">
+    <div className="min-h-screen bg-background p-6 pb-[80px]">
       <div className="max-w-3xl mx-auto space-y-6">
-        {/* Header */}
-        <div className="text-center space-y-2 pt-6">
+        <div className="text-center space-y-2">
           <h1 className="text-base font-['Work_Sans'] font-bold text-foreground">
             Les minis modules cyber
           </h1>
@@ -131,7 +130,7 @@ export const ModuleMenu = ({
                     )}
                   </div>
                   
-                  <p className="text-sm text-muted-foreground mb-4 flex-grow">
+                  <p className="text-[14px] text-muted-foreground mb-4 flex-grow">
                     {module.description}
                   </p>
                   
