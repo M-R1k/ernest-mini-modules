@@ -9,7 +9,7 @@ All colors MUST be HSL.
 @layer base {
   :root {
     /* Ernest Cyber - Style WeWeb App */
-    --background: 0 0% 98%;
+    --background: 0 0% 100%;
     --foreground: 0 0% 20%;
 
     --card: 0 0% 100%;
@@ -26,25 +26,25 @@ All colors MUST be HSL.
     /* Success - Correct answers */
     --success: 142 71% 45%;
     --success-foreground: 0 0% 100%;
-    --success-light: 142 71% 95%;
+    --success-light: 142 71% 98%;
 
     /* Warning - Tips & hints */
     --warning: 38 92% 50%;
     --warning-foreground: 0 0% 100%;
-    --warning-light: 38 92% 95%;
+    --warning-light: 38 92% 98%;
 
     /* Error - Gentle mistakes */
     --error: 0 72% 51%;
     --error-foreground: 0 0% 100%;
-    --error-light: 0 72% 97%;
+    --error-light: 0 72% 99%;
 
-    --secondary: 210 15% 96%;
+    --secondary: 0 0% 100%;
     --secondary-foreground: 0 0% 20%;
 
-    --muted: 210 15% 96%;
+    --muted: 0 0% 98%;
     --muted-foreground: 0 0% 45%;
 
-    --accent: 210 15% 96%;
+    --accent: 0 0% 100%;
     --accent-foreground: 0 0% 20%;
 
     --destructive: 0 72% 51%;
@@ -265,27 +265,29 @@ All colors MUST be HSL.
 @layer utilities {
   /* Ernest Chat specific utilities */
   .chat-bubble {
-    @apply rounded-[1.125rem] px-4 py-3 max-w-[85%];
+    @apply rounded-[1.125rem] px-4 py-3 max-w-[90%] mx-1;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
   }
 
   .chat-bubble-ernest {
     background-color: hsl(var(--bubble));
     color: hsl(var(--bubble-foreground));
-    @apply chat-bubble border border-border shadow-sm;
+    @apply chat-bubble border border-border shadow-sm mr-2;
   }
 
   .chat-bubble-user {
-    @apply chat-bubble bg-primary text-primary-foreground;
+    @apply chat-bubble bg-primary text-primary-foreground ml-2;
   }
 
   /* Variant when user's answer is correct (green) */
   .chat-bubble-user-correct {
-    @apply chat-bubble bg-success-light text-success border border-success/40 shadow-sm;
+    @apply chat-bubble bg-success-light text-success border border-success/40 shadow-sm ml-2;
   }
 
   /* Variant when user's answer is incorrect (grey) */
   .chat-bubble-user-incorrect {
-    @apply chat-bubble bg-muted text-foreground/70 border border-border shadow-sm;
+    @apply chat-bubble bg-muted text-foreground/70 border border-border shadow-sm ml-2;
   }
 
   /* In dark mode, keep bubbles light for clarity */

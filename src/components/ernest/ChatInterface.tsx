@@ -165,7 +165,7 @@ export const ChatInterface = ({
               </div>
             </div>
           </div>
-          <div className="w-full bg-muted rounded-full h-1.5 mt-1.5 overflow-hidden">
+          <div className="w-full bg-gray-100 rounded-full h-1.5 mt-1.5 overflow-hidden">
             <div
               className="bg-primary h-full transition-all duration-500 ease-out"
               style={{ width: `${progressPercentage}%` }}
@@ -186,17 +186,17 @@ export const ChatInterface = ({
 
   // Calcul de la hauteur disponible pour la zone de chat
   const chatContainerStyle = {
-    height: 'calc(100vh - 200px)', // Hauteur ajustée pour laisser de la place à l'en-tête et aux contrôles
+    height: 'calc(100vh - 280px)', // Hauteur ajustée pour laisser de la place à l'en-tête et aux contrôles
     minHeight: '300px' // Hauteur minimale pour assurer la visibilité
   };
 
   return (
-    <div className="w-screen h-screen overflow-hidden bg-background flex flex-col">
+    <div className="w-screen h-screen overflow-hidden bg-white flex flex-col pb-[80px]">
       {headerContainer ? createPortal(renderHeader('w-full max-w-3xl px-2'), headerContainer) : null}
       
       {/* En-tête fixe si non dans un conteneur */}
       {!headerContainer && (
-        <div className="bg-background/80 backdrop-blur-sm border-b border-border w-full flex-shrink-0">
+        <div className="bg-white backdrop-blur-sm border-b border-border w-full flex-shrink-0">
           <div className="w-full max-w-5xl mx-auto px-4 py-3">
             {renderHeader('w-full')}
           </div>
@@ -247,7 +247,7 @@ export const ChatInterface = ({
         </div>
 
         {/* Zone d'action fixe en bas */}
-        <div className="border-t border-border bg-card/50 backdrop-blur-sm w-full flex-shrink-0">
+        <div className="border-t border-border bg-white backdrop-blur-sm w-full flex-shrink-0">
           <div className="max-w-5xl mx-auto px-4 py-4 w-full">
             {!isNarrativeStep && !showFeedback && showChoices && (
               <>

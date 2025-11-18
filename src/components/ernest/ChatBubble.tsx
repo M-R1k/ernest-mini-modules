@@ -63,8 +63,10 @@ export const ChatBubble = ({ message }: ChatBubbleProps) => {
       }`}
     >
       {isErnest && (
-        <div className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center bg-gradient-to-br from-sky-100 to-blue-200 text-blue-600 shadow-sm ring-1 ring-primary/20">
-          <Sparkles className="w-5 h-5" />
+        <div className="flex-shrink-0 w-12 h-12 p-1 ml-1 -mr-1">
+          <div className="w-10 h-10 rounded-full flex items-center justify-center bg-gradient-to-br from-sky-100 to-blue-200 text-blue-600 shadow-sm ring-1 ring-primary/20">
+            <Sparkles className="w-5 h-5 flex-shrink-0" />
+          </div>
         </div>
       )}
       

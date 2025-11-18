@@ -25,14 +25,14 @@ export const ModuleMenu = ({
   };
 
   return (
-    <div className="min-h-screen bg-white p-6">
+    <div className="min-h-screen bg-white p-6 pb-[80px]">
       <div className="max-w-3xl mx-auto space-y-6">
         {/* Header */}
         <div className="text-center space-y-2 pt-6">
-          <h1 className="text-3xl md:text-4xl font-bold text-foreground">
+          <h1 className="text-base font-['Work_Sans'] font-bold text-foreground">
             Les minis modules cyber
           </h1>
-          <p className="text-base text-muted-foreground">
+          <p className="text-sm text-muted-foreground" style={{ fontSize: '14px' }}>
             Sécurité intelligente à portée de main
           </p>
         </div>
