@@ -16,7 +16,6 @@ interface ChatInterfaceProps {
   progress: Progress;
   onSelectOption: (optionId: string) => void;
   onNext: () => void;
-  onToggleTip: () => void;
   onBackToMenu: () => void;
 }
 
@@ -30,7 +29,6 @@ export const ChatInterface = ({
   progress,
   onSelectOption,
   onNext,
-  onToggleTip,
   onBackToMenu,
 }: ChatInterfaceProps) => {
   // Tous les états et refs doivent être déclarés au début du composant
@@ -229,18 +227,6 @@ export const ChatInterface = ({
               />
             ))}
 
-            {/* Indice */}
-            {showTip && (
-              <div className="p-4 rounded-[1.125rem] border bg-warning-light border-warning/30 animate-fade-in">
-                <div className="flex items-start gap-2">
-                  <Lightbulb className="w-5 h-5 text-warning flex-shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-medium text-foreground mb-1">💡 Indice</p>
-                    <p className="text-foreground/90 text-[0.9375rem]">{currentStep.tip}</p>
-                  </div>
-                </div>
-              </div>
-            )}
 
             <div ref={chatEndRef} />
           </div>
@@ -257,19 +243,6 @@ export const ChatInterface = ({
                   showFeedback={showFeedback}
                   onSelect={onSelectOption}
                 />
-                {currentStep.tip && !showTip && (
-                  <div className="flex justify-center w-full mt-3">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={onToggleTip}
-                      className="max-w-xs w-full rounded-full border-warning/40 hover:bg-warning/10 hover:border-warning/60 shadow-sm transition-all focus:ring-2 focus:ring-warning/60 focus:ring-offset-0 text-warning flex items-center justify-center gap-2"
-                    >
-                      <Lightbulb className="w-4 h-4 text-warning" />
-                      <span>Voir l'indice</span>
-                    </Button>
-                  </div>
-                )}
               </>
             )}
           </div>
