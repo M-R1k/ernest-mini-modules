@@ -186,8 +186,8 @@ export const ErnestCyberChat = ({
     const nextStepId = state.currentStep.next;
 
     if (!nextStepId) {
-      // Module completed
-      progressHook.completeModule(state.selectedModule.id);
+      // Module completed ; réinitialisation automatique si tous les modules sont terminés
+      progressHook.completeModule(state.selectedModule.id, modules.length);
       setState((prev) => ({ ...prev, currentView: 'summary' }));
       dispatchEvent('module_complete', { moduleId: state.selectedModule?.id });
       return;

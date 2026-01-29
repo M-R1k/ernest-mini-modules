@@ -66,11 +66,26 @@ export const useErnestProgress = () => {
     updateModuleProgress(moduleId, { currentStepId: stepId });
   };
 
-  const completeModule = (moduleId: string) => {
-    updateModuleProgress(moduleId, {
-      completed: true,
-      currentStepId: null,
-    });
+  const completeModule = (moduleId: string, totalModules?: number) => {
+    const newProgress = {
+      ...progress,
+      [moduleId]: {
+        ...(progress[moduleId] || {
+          moduleId,
+          currentStepId: null,
+          completed: false,
+          answeredSteps: [],
+        }),
+        completed: true,
+        currentStepId: null,
+      },
+    };
+    const completedCount = Object.values(newProgress).filter((p) => p.completed).length;
+    if (totalModules !== undefined && totalModules > 0 && completedCount >= totalModules) {
+      saveProgress({});
+    } else {
+      saveProgress(newProgress);
+    }
   };
 
   const getModuleProgress = (moduleId: string): Progress => {
