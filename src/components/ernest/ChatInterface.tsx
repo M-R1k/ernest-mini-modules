@@ -137,10 +137,10 @@ export const ChatInterface = ({
           variant="ghost"
           size="sm"
           onClick={onBackToMenu}
-          className="shrink-0 h-10 w-10 rounded-full bg-card border border-border/60 shadow-sm hover:bg-primary/5 hover:border-primary/30 transition-all flex items-center justify-center p-0 dark:bg-card/80 dark:border-border/40 dark:hover:bg-primary/10"
+          className="shrink-0 h-10 w-10 min-w-[44px] min-h-[44px] rounded-full bg-card border border-border/60 shadow-sm hover:bg-primary/5 hover:border-primary/30 transition-all flex items-center justify-center p-0 touch-manipulation dark:bg-card/80 dark:border-border/40 dark:hover:bg-primary/10"
           aria-label="Retour au menu"
         >
-          <ArrowLeft className="h-6 w-6 text-foreground -ml-px dark:text-foreground/90" />
+          <ArrowLeft className="h-5 w-5 sm:h-6 sm:w-6 text-foreground -ml-px dark:text-foreground/90" />
         </Button>
         <div className="flex-1 min-w-0 flex flex-col w-full">
           <div 
@@ -163,7 +163,7 @@ export const ChatInterface = ({
               </div>
             </div>
           </div>
-          <div className="w-full bg-gray-100 rounded-full h-1.5 mt-1.5 overflow-hidden">
+          <div className="w-full bg-muted rounded-full h-1.5 mt-1.5 overflow-hidden min-w-0">
             <div
               className="bg-primary h-full transition-all duration-500 ease-out"
               style={{ width: `${progressPercentage}%` }}
@@ -175,38 +175,31 @@ export const ChatInterface = ({
             />
           </div>
         </div>
-        <div className="text-sm font-medium text-muted-foreground tabular-nums whitespace-nowrap">
+        <div className="text-xs sm:text-sm font-medium text-muted-foreground tabular-nums whitespace-nowrap flex-shrink-0">
           {answeredCount}/{totalSteps}
         </div>
       </div>
     );
   };
 
-  // Calcul de la hauteur disponible pour la zone de chat
-  const chatContainerStyle = {
-    height: 'calc(100vh - 280px)', // Hauteur ajustée pour laisser de la place à l'en-tête et aux contrôles
-    minHeight: '300px' // Hauteur minimale pour assurer la visibilité
-  };
-
   return (
-    <div className="w-screen h-screen overflow-hidden bg-white flex flex-col pb-[80px]">
-      {headerContainer ? createPortal(renderHeader('w-full max-w-3xl px-2'), headerContainer) : null}
+    <div className="w-full min-w-0 max-w-full min-h-[100dvh] max-h-[100dvh] overflow-hidden bg-white dark:bg-background flex flex-col pb-[max(1.5rem,env(safe-area-inset-bottom))] safe-top">
+      {headerContainer ? createPortal(renderHeader('w-full max-w-3xl px-2 sm:px-4'), headerContainer) : null}
       
       {/* En-tête fixe si non dans un conteneur */}
       {!headerContainer && (
-        <div className="bg-white backdrop-blur-sm border-b border-border w-full flex-shrink-0">
-          <div className="w-full max-w-5xl mx-auto px-4 py-3">
+        <div className="bg-white dark:bg-background backdrop-blur-sm border-b border-border w-full min-w-0 flex-shrink-0 safe-top">
+          <div className="w-full max-w-5xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3">
             {renderHeader('w-full')}
           </div>
         </div>
       )}
 
-      {/* Conteneur principal avec hauteur fixe */}
-      <div className="flex-1 flex flex-col overflow-hidden">
+      {/* Conteneur principal : flex-1 + min-h-0 = hauteur responsive sans calc fixe */}
+      <div className="flex-1 flex flex-col min-h-0 overflow-hidden min-w-0">
         {/* Zone de messages avec défilement */}
         <div 
-          className="w-full max-w-5xl mx-auto px-4 py-2 overflow-y-auto no-scrollbar"
-          style={chatContainerStyle}
+          className="w-full max-w-5xl mx-auto px-3 sm:px-4 py-2 overflow-y-auto overflow-x-hidden no-scrollbar flex-1 min-h-0 min-w-0"
         >
           <div className="space-y-4">
             {/* Messages de la conversation */}
@@ -233,8 +226,8 @@ export const ChatInterface = ({
         </div>
 
         {/* Zone d'action fixe en bas */}
-        <div className="border-t border-border bg-white backdrop-blur-sm w-full flex-shrink-0">
-          <div className="max-w-5xl mx-auto px-4 py-4 w-full">
+        <div className="border-t border-border bg-white dark:bg-background backdrop-blur-sm w-full flex-shrink-0 safe-bottom">
+          <div className="max-w-5xl mx-auto px-3 sm:px-4 py-3 sm:py-4 w-full">
             {!isNarrativeStep && !showFeedback && showChoices && (
               <>
                 <ChoiceButtons

@@ -14,13 +14,13 @@ export const ModuleSummary = ({
   onBackToMenu,
 }: ModuleSummaryProps) => {
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
-      <div className="w-full max-w-2xl space-y-5 animate-scale-in">
+    <div className="flex-1 w-full min-w-0 max-w-full bg-background flex items-center justify-center p-3 xs:p-4 sm:p-6 safe-area overflow-y-auto overflow-x-hidden">
+      <div className="w-full max-w-2xl min-w-0 mx-auto px-0 space-y-4 sm:space-y-5 animate-scale-in py-4">
         {/* Success Banner */}
-        <div className="bg-success/10 border border-success/20 rounded-2xl px-5 py-4 shadow-sm">
+        <div className="bg-success/10 border border-success/20 rounded-2xl px-4 py-3 sm:px-5 sm:py-4 shadow-sm">
           <div className="flex items-center gap-3 sm:gap-4">
-            <div className="flex items-center justify-center w-16 h-16 sm:w-18 sm:h-18 rounded-2xl bg-white/80 border border-success/20 shadow-sm">
-              <CheckCircle2 className="w-10 h-10 text-success" />
+            <div className="flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/80 border border-success/20 shadow-sm flex-shrink-0">
+              <CheckCircle2 className="w-8 h-8 sm:w-10 sm:h-10 text-success" />
             </div>
             <div className="flex-1 text-left">
               <h1 className="text-2xl sm:text-[28px] font-semibold text-foreground mb-1">
@@ -34,12 +34,12 @@ export const ModuleSummary = ({
         </div>
 
         {/* Key Points */}
-        <div className="bg-card rounded-2xl p-6 border-2 border-border shadow-sm">
-          <div className="flex items-center gap-2 mb-4">
-            <Target className="w-5 h-5 text-primary" />
-            <h2 className="text-xl font-semibold text-foreground">À retenir</h2>
+        <div className="bg-card rounded-2xl p-4 sm:p-6 border-2 border-border shadow-sm">
+          <div className="flex items-center gap-2 mb-3 sm:mb-4">
+            <Target className="w-5 h-5 text-primary flex-shrink-0" />
+            <h2 className="text-lg sm:text-xl font-semibold text-foreground">À retenir</h2>
           </div>
-          <ul className="space-y-3">
+          <ul className="space-y-2 sm:space-y-3">
             {module.summary.keypoints.map((point, index) => (
               <li key={index} className="flex items-start gap-3">
                 <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-sm font-semibold">
@@ -52,14 +52,14 @@ export const ModuleSummary = ({
         </div>
 
         {/* Action Steps */}
-        <div className="bg-warning-light rounded-2xl p-6 border-2 border-warning/20 shadow-sm">
-          <div className="flex items-center gap-2 mb-4">
-            <Lightbulb className="w-5 h-5 text-warning" />
-            <h2 className="text-xl font-semibold text-foreground">
+        <div className="bg-warning-light rounded-2xl p-4 sm:p-6 border-2 border-warning/20 shadow-sm">
+          <div className="flex items-center gap-2 mb-3 sm:mb-4">
+            <Lightbulb className="w-5 h-5 text-warning flex-shrink-0" />
+            <h2 className="text-lg sm:text-xl font-semibold text-foreground">
               3 actions concrètes
             </h2>
           </div>
-          <ul className="space-y-3">
+          <ul className="space-y-2 sm:space-y-3">
             {module.summary.actions.map((action, index) => (
               <li key={index} className="flex items-start gap-3">
                 <span className="flex-shrink-0 text-warning text-lg">→</span>
@@ -73,7 +73,7 @@ export const ModuleSummary = ({
         <div className="flex flex-col sm:flex-row gap-3">
           <Button
             onClick={onContinue}
-            className="flex-1 py-6 text-lg rounded-xl"
+            className="flex-1 py-5 sm:py-6 text-base sm:text-lg rounded-xl min-h-[44px] touch-manipulation"
             size="lg"
           >
             Passer au module suivant
@@ -81,7 +81,7 @@ export const ModuleSummary = ({
           <Button
             onClick={onBackToMenu}
             variant="outline"
-            className="flex-1 py-6 text-lg rounded-xl flex items-center justify-center gap-2 border-primary/20 text-primary bg-primary/5 hover:bg-primary/10 hover:border-primary/30 transition-all shadow-sm"
+            className="flex-1 py-5 sm:py-6 text-base sm:text-lg rounded-xl flex items-center justify-center gap-2 border-primary/20 text-primary bg-primary/5 hover:bg-primary/10 hover:border-primary/30 transition-all shadow-sm min-h-[44px] touch-manipulation"
             size="lg"
           >
             <ArrowLeft className="w-5 h-5" />

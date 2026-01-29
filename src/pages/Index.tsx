@@ -15,7 +15,7 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="ernest-app">
+    <div className="ernest-app flex-1 w-full min-w-0 max-w-full overflow-x-hidden flex flex-col min-h-[100dvh]">
       <ErnestCyberChat
         onEvent={(event) => {
           // Optional: handle events in parent component

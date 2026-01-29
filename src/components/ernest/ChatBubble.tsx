@@ -58,14 +58,14 @@ export const ChatBubble = ({ message }: ChatBubbleProps) => {
   return (
     <div
       ref={wrapperRef}
-      className={`flex items-start gap-3 mb-4 message-appear will-change-transform-opacity ${
+      className={`flex items-start gap-2 sm:gap-3 mb-3 sm:mb-4 message-appear will-change-transform-opacity min-w-0 ${
         isErnest ? 'justify-start' : 'justify-end'
       }`}
     >
       {isErnest && (
-        <div className="flex-shrink-0 w-12 h-12 p-1 ml-1 -mr-1">
-          <div className="w-10 h-10 rounded-full flex items-center justify-center bg-gradient-to-br from-sky-100 to-blue-200 text-blue-600 shadow-sm ring-1 ring-primary/20">
-            <Sparkles className="w-5 h-5 flex-shrink-0" />
+        <div className="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 p-0.5 sm:p-1 ml-0 sm:ml-1 -mr-1">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center bg-gradient-to-br from-sky-100 to-blue-200 text-blue-600 shadow-sm ring-1 ring-primary/20">
+            <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
           </div>
         </div>
       )}
@@ -94,14 +94,14 @@ export const ChatBubble = ({ message }: ChatBubbleProps) => {
             <img 
               src={message.image} 
               alt="Illustration de la conversation sur la cybersécurité" 
-              className="mt-3 rounded-lg w-full max-w-md"
+              className="mt-3 rounded-lg w-full max-w-full sm:max-w-md object-contain"
             />
           )}
         </div>
       </div>
 
       {!isErnest && (
-        <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white text-xl">
+        <div className="flex-shrink-0 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-primary flex items-center justify-center text-white text-base sm:text-xl">
           👤
         </div>
       )}

@@ -29,12 +29,12 @@ export const AccessibilityControls = () => {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 flex gap-2 z-50">
+    <div className="fixed flex gap-2 z-50" style={{ bottom: 'max(1rem, env(safe-area-inset-bottom))', right: 'max(1rem, env(safe-area-inset-right))' }}>
       <Button
         variant="outline"
         size="sm"
         onClick={handleTextSizeChange}
-        className="rounded-full shadow-lg bg-card hover:bg-accent"
+        className="rounded-full shadow-lg bg-card hover:bg-accent min-w-[44px] min-h-[44px] touch-manipulation"
         aria-label={`Taille de texte: ${textSize}`}
         title="Changer la taille du texte"
       >
@@ -44,7 +44,7 @@ export const AccessibilityControls = () => {
         variant="outline"
         size="sm"
         onClick={handleContrastToggle}
-        className={`rounded-full shadow-lg ${
+        className={`rounded-full shadow-lg min-w-[44px] min-h-[44px] touch-manipulation ${
           highContrast ? 'bg-foreground text-background' : 'bg-card hover:bg-accent'
         }`}
         aria-label={highContrast ? 'Désactiver contraste élevé' : 'Activer contraste élevé'}
